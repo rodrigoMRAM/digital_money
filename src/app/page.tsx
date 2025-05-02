@@ -1,103 +1,35 @@
 import Image from "next/image";
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
 
 export default function Home() {
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm/6 text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-[family-name:var(--font-geist-mono)] font-semibold">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <div className="flex flex-col h-screen justify-between">  
+    <Navbar/>
+    <div className="relative h-screen">
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <img src="/background.png" alt="" className="w-full h-[100%] max-sm:object-cover" />
+    <div className="w-full rounded-t-[30px] bottom-0 absolute h-[148px] bg-[#C1FD35] flex justify-center items-center max-lg:h-[40%]">
+      <div className="flex gap-3 absolute bottom-[20px] max-lg:flex-col max-sm:items-center">
+        <div className="w-[500px] h-[246px] max-lg:h-[220px] max-sm:h-[190px] max-lg:w-[597px] max-sm:w-[90%] rounded-[30px] gap-[12px] p-[30px] bg-white">
+        <p className="text-black font-bold text-[40px] max-sm:text-[28px]">Transferí dinero</p>
+        <div className="h-[2px] w-full bg-[#C1FD35] mb-4"></div>
+        <p className="text-black text-[20px] max-sm:text-[16px]">Desde Digital Money House vas a poder transferir dinero a otras cuentas, asi como también recibir transferencias y nuclear tu capital en nuestra billetera virtual</p>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+        <div className="w-[500px] h-[246px] max-lg:h-[220px] max-sm:h-[190px] max-lg:w-[597px] max-sm:w-[90%] rounded-[30px] gap-[12px] p-[30px] bg-white">
+        <p className="text-black font-bold text-[40px] max-sm:text-[28px]">Pago de servicios</p>
+        <div className="h-[2px] w-full bg-[#C1FD35] mb-4"></div>
+        <p className="text-black text-[20px] max-sm:text-[16px]">Pagá mensualmente los servicios en 3 simples clicks. Facil, rápido y conveniente. Olvidate de las facturas en papel</p>
+        </div>
+      </div>
+    </div>
+    <div className="w-[418px] max-sm:w-[190px] absolute top-1/4 left-1/6 max-sm:left-1/5 max-sm:pl-3  max-lg:left-1/3 max-lg:top-1/5 transform -translate-x-1/2 -translate-y-1/2  text-white">
+      <p className="font-normal text-[48px] leading-[50px] max-sm:leading-[32px] max-sm:text-[27px] ">De ahora en adelante, hacés más con tu dinero</p>
+      <p className="font-normal text-[34px] leading-[50px] text-[#C1FD35] max-sm:leading-[32px] max-sm:text-[21px] " >Tu nueva <span className="font-bold">billetera virtual</span></p>
+    </div>
+
+    </div>
+    <Footer/>
     </div>
   );
 }
