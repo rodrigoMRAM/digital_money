@@ -4,59 +4,104 @@ import React, { useState } from 'react'
 import Navbar from '../components/login/Navbar'
 import Footer from '../components/Footer'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
+import { useLogin } from '@/hooks/useLogin'
+import { useSelector } from 'react-redux'
+import type { RootState } from '@/lib/store'
 
 const Page = () => {
   const [step, setStep] = useState(1)
+  const user = useSelector((state: RootState) => state.auth.user)
+  const token = useSelector((state: RootState) => state.auth.token)
+  console.log(user, 'uusuairo', token)
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [error, setError] = useState<string | null>(null)
+  const router = useRouter()
+
+  const { mutate, isPending } = useLogin()
 
   const handleNextStep = () => {
-    setStep((prev) => prev + 1)
+    if (!email) {
+      setError('Por favor ingresa tu correo')
+      return
+    }
+    setError(null)
+    setStep(2)
+  }
+
+  const handleLogin = () => {
+    setError(null)
+
+    mutate(
+      { email, password },
+      {
+        onSuccess: (data) => {
+          // console.log(data)
+          // Guardar token si lo devuelve, ejemplo:
+          // localStorage.setItem('token', data.token)
+          router.push('/') // o la ruta que corresponda
+        },
+        onError: (err: any) => {
+          setError(err.message || 'Error al iniciar sesión')
+        },
+      }
+    )
   }
 
   return (
 
       
-      <div className="flex flex-col items-center justify-center h-full gap-4 sm:justify-start sm:mt-[100px]">
-        {step === 1 && (
-          <>
-            <p className="font-bold">¡Hola! Ingresá tu e-mail</p>
-            <input
-              type="email"
-              name="email"
-              placeholder='Corre electrónico'
-              className="w-[360px] h-[64px] bg-white rounded text-black pl-4"
-            />
-            <button
-              onClick={handleNextStep}
-              className="w-[360px] h-[64px] rounded-[10px] border border-black px-[20px] gap-[10px] bg-[#C1FD35] flex justify-center items-center text-black font-bold outline-0"
-            >
-              Continuar
-            </button>
-            <Link
-            href='/login/create'
-              className="w-[360px] h-[64px] rounded-[10px] border border-black px-[20px] gap-[10px] bg-[#CECECE] flex justify-center items-center text-black font-bold outline-0"
-            >
-              Crear cuenta
-            </Link>
-          </>
-        )}
+       <div className="flex flex-col items-center justify-center h-full gap-4 sm:justify-start sm:mt-[100px]">
+      {step === 1 && (
+        <>
+          <p className="font-bold">¡Hola! Ingresá tu e-mail</p>
+          <input
+            type="email"
+            name="email"
+            placeholder="Correo electrónico"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            className="w-[360px] h-[64px] bg-white rounded text-black pl-4"
+          />
+          <button
+            onClick={handleNextStep}
+            className="w-[360px] h-[64px] rounded-[10px] border border-black px-[20px] gap-[10px] bg-[#C1FD35] flex justify-center items-center text-black font-bold outline-0"
+          >
+            Continuar
+          </button>
+          <Link
+            href="/login/create"
+            className="w-[360px] h-[64px] rounded-[10px] border border-black px-[20px] gap-[10px] bg-[#CECECE] flex justify-center items-center text-black font-bold outline-0"
+          >
+            Crear cuenta
+          </Link>
+          {error && <p className="text-red-500">{error}</p>}
+        </>
+      )}
 
-        {step === 2 && (
-          <>
-            <p className="font-bold text-xl">Ingresá tu contraseña</p>
-            <input
-              type="password"
-              name="password"
-              placeholder='Contraseña'
-              className="w-[360px] h-[64px] bg-white rounded text-black pl-4 text-2xl"
-            />
-            <button
-              className="w-[360px] h-[64px] rounded-[10px] border border-black px-[20px] gap-[10px] bg-[#C1FD35] flex justify-center items-center text-black font-bold outline-0 "
-            >
-              Continuar
-            </button>
-          </>
-        )}
-      </div>
+      {step === 2 && (
+        <>
+          <p className="font-bold text-xl">Ingresá tu contraseña</p>
+          <input
+            type="password"
+            name="password"
+            placeholder="Contraseña"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            className="w-[360px] h-[64px] bg-white rounded text-black pl-4 text-2xl"
+          />
+          <button
+            onClick={handleLogin}
+            disabled={isPending}
+            className="w-[360px] h-[64px] rounded-[10px] border border-black px-[20px] gap-[10px] bg-[#C1FD35] flex justify-center items-center text-black font-bold outline-0 "
+          >
+            {isPending ? 'Ingresando...' : 'Continuar'}
+          </button>
+          {error && <p className="text-red-500">{error}</p>}
+        </>
+      )}
+    </div>
 
   )
 }

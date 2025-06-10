@@ -1,0 +1,20 @@
+import React from 'react'
+
+interface ButtonProps {
+  text: string;
+}
+
+const Button = ({text}:ButtonProps) => {
+  return (
+    <div className='w-[90%] h-[106px] rounded-[10px] bg-[#C1FD35] flex items-center justify-center px-7'>
+        <div className='flex w-full justify-between'>
+        <p className='text-black font-bold text-2xl'>{text}</p>
+        <img src='/flecha.svg' alt="" />
+        </div>
+            
+    </div>
+
+  )
+}
+
+export default Button

@@ -5,7 +5,7 @@ import Footer from "./components/Footer";
 export default function Home() {
   return (
     <div className="flex flex-col h-screen justify-between">  
-    <Navbar/>
+    <Navbar />
     <div className="relative h-screen">
 
     <img src="/background.png" alt="" className="w-full h-[100%] max-sm:object-cover" />

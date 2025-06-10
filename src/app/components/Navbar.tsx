@@ -1,5 +1,11 @@
+"use client"
 import Link from 'next/link'
 import React from 'react'
+
+interface NavbarProps {
+  logo: string;
+  bgColor: string;
+}
 
 const Navbar = () => {
   return (
