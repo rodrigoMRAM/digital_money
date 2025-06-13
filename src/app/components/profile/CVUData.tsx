@@ -1,6 +1,17 @@
-import React from 'react'
+"use client"
+import React, { useState } from 'react'
+import { copyToClipboard } from './copyToClipboard';
 
 const CVUData = () => {
+
+const handleCopy = async (text:string) => {
+  console.log(text)
+  const [copied, setCopied] = useState(false);
+    await copyToClipboard(text);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
   return (
     <div className='p-10 rounded-[10px] w-[90%] bg-black flex text-black gap-10 flex-col px-7'>
         <p className='text-white font-bold'>Copia tu cvu o alias para ingresar o transferir dinero desde otra cuenta</p>
@@ -11,9 +22,10 @@ const CVUData = () => {
         <p className='text-[#EEEAEA]'>0000002100075320000000</p>
     </div>
     <div>
-        <img src='/copy.svg' alt="" />
+        <img src='/copy.svg' alt="" onClick={()=> handleCopy('0000002100075320000000')}/>
     </div>
         </div>
+        <div className='h-[1px] w-full bg-white sm:hidden'></div>
         <div className='flex w-full justify-between'>
 <div>
     

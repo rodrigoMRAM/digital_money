@@ -8,12 +8,12 @@ import Activity from '../components/inicio/Activity'
 export default function page() {
   return (
     <div className='h-[100%] flex'>
-        <div>
+        <div className='hidden sm:block'>
         <Sidebar/>
         </div>
-        <div className='w-full flex flex-col items-center pt-10 pb-10 gap-4'>
+        <div className='w-[80%] max-sm:w-[100%] flex flex-col items-center pt-10 pb-10 gap-4'>
         <AvailableMoney/>
-        <div className='flex w-[90%]  items-center justify-between '>
+        <div className='flex w-[90%]  items-center justify-between max-sm:flex-col max-sm:gap-5'>
 
         <Button text={'Cargar dinero'}/>
         <Button text={'Pago de servicios'}/>
@@ -28,3 +28,4 @@ export default function page() {
     </div>
   )
 }
+
