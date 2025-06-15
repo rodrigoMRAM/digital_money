@@ -43,8 +43,8 @@ const Navbar = () => {
             <li><Link href="/inicio">Inicio</Link></li>
             <li><Link href="">Actividad</Link></li>
             <li><Link href="/profile">Tu perfil</Link></li>
-            <li><Link href="">Cargar dinero</Link></li>
-            <li><Link href="">Pagar Servicios</Link></li>
+            <li><Link href="/depositar">Cargar dinero</Link></li>
+            <li><Link href="/services">Pagar Servicios</Link></li>
             <li><Link href="/tarjetas">Tarjetas</Link></li>
             <li><Link href="" className='opacity-50'>Cerrar sesión</Link></li>
           </ul>

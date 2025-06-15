@@ -13,18 +13,18 @@ export default function page() {
         const toggleOpen = () => setOpen(!open);
 
   return (
-    <div className='h-[100%] flex'>
-        <div className='hidden sm:block'>
+    <div className='h-[100%] w-full flex'>
+        <div className='hidden sm:flex'>
         <Sidebar/>
         </div>
-        <div className='w-[90%] max-sm:w-[100%] flex flex-col items-center pt-10 pb-10 gap-4'>
-            {open ? <Contenido toggleOpen={toggleOpen} open={open}/>: <div className='w-[80%] max-sm:w-[100%]'>
+        <div className='w-[90%] max-sm:w-[100%] flex flex-col items-center pt-10 pb-10 gap-5'>
+            {open ? <Contenido toggleOpen={toggleOpen} open={open}/>: <div className='w-[90%] max-sm:w-[100%] flex flex-col gap-5'>
 
-        <div className='flex w-[90%] gap-5'>
+        <div className='flex w-full gap-5'>
             <Search/>
             <Filter/>
         </div>
-        <div className='w-[90%]'>
+        <div className='w-full'>
             <Activity toggleOpen={toggleOpen} open={open}/>
         </div>
             </div> }
