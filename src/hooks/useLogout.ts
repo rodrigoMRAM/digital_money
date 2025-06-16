@@ -20,7 +20,7 @@ const logoutRequest = async () => {
 }
 
 export function useLogout() {
-  const dispatch = useDispatch<AppDispatch>()
+  const dispatch = useDispatch()
 
   return useMutation({
     mutationFn: logoutRequest,
