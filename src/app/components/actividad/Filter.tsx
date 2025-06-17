@@ -6,7 +6,7 @@ const Filter = () => {
         setOpen(!open)
   }
   return (
-    <div className="relative inline-block">
+    <div className="relative inline-block max-sm:hidden">
       {/* Botón de Filtrar */}
       <div className="h-[64px] w-[172px] bg-[#C1FD35] rounded-[10px] flex justify-around items-center shadow-md shadow-black/10 cursor-pointer" onClick={handleClose}>
         <p className="text-black font-bold">Filtrar</p>

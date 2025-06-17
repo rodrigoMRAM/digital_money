@@ -14,11 +14,11 @@ const Step2 = ({increaseStep}:MyComponentProps) => {
         }
     
   return (
-    <>
-    <div className=' bg-black rounded-[8px] w-[90%] px-10 py-10 items-center flex flex-col justify-center'>
+    <div className='flex flex-col w-[90%]  gap-4 '>
+    <div className=' bg-black rounded-[8px]  px-10 py-10 items-center flex flex-col justify-center'>
         <div className='w-full flex justify-between items-center pb-5'>
             <p className='font-bold text-[#C1FD35] text-[24px]'>Cablevisión</p>
-            <p className=''>Ver detalles del pago</p>
+            <p className='max-sm:text-[12px]'>Ver detalles del pago</p>
         </div>
         <div className='w-full bg-[#3A393E] h-[1px]'></div>
         <div className='w-full flex justify-between items-center pt-5'>
@@ -26,9 +26,9 @@ const Step2 = ({increaseStep}:MyComponentProps) => {
         <p className='text-[24px] font-bold text-white'>$1.153,75</p>        </div>
     </div>
 
-        <div className='p-10 rounded-[10px] w-[90%] bg-white flex text-black gap-2 flex-col px-7'>
+        <div className='p-10 rounded-[10px] bg-white flex text-black gap-2 flex-col px-7'>
         <p className='font-bold'>Tus tarjetas</p>
-        <div className='flex justify-between items-center'>
+        <div className='flex justify-between items-center max-sm:py-5'>
           <div className='flex items-center gap-3'>
           <div className='w-8 h-8 rounded-full bg-[#C1FD35]'></div>
           <p>Terminada en 0000</p>
@@ -49,8 +49,8 @@ const Step2 = ({increaseStep}:MyComponentProps) => {
     </label>
           </div>
         </div>
-        <div className='w-full h-[1px] bg-[#3A393E]'></div>
-        <div className='flex justify-between items-center'>
+        <div className='w-full h-[1px] bg-[#3A393E] max-sm:bg-[#EEEAEA]'></div>
+        <div className='flex justify-between items-center max-sm:py-5'>
           <div className='flex items-center gap-3'>
           <div className='w-8 h-8 rounded-full bg-[#C1FD35]'></div>
           <p>Terminada en 0000</p>
@@ -71,8 +71,8 @@ const Step2 = ({increaseStep}:MyComponentProps) => {
     </label>
           </div>
         </div>
-        <div className='w-full h-[1px] bg-[#3A393E]'></div>
-        <div className='flex justify-between items-center'>
+        <div className='w-full h-[1px] bg-[#3A393E] max-sm:bg-[#EEEAEA]'></div>
+        <div className='flex justify-between items-center max-sm:py-5'>
           <div className='flex items-center gap-3'>
           <div className='w-8 h-8 rounded-full bg-[#C1FD35]'></div>
           <p>Terminada en 0000</p>
@@ -96,10 +96,10 @@ const Step2 = ({increaseStep}:MyComponentProps) => {
   
        
     </div>
-    <div className='w-[90%] flex justify-end'>
+    <div className='w-full flex justify-end'>
         <button  className='rounded-[10px] text-black font-bold h-[64px] w-[233px] bg-[#C1FD35] shadow-md shadow-black/10 flex justify-center items-center' onClick={increaseStep}>Pagar</button>
     </div>
-    </>
+    </div>
   )
 }
 

@@ -17,14 +17,14 @@ export default function page() {
         <div className='hidden sm:flex'>
         <Sidebar/>
         </div>
-        <div className='w-[90%] max-sm:w-[100%] flex flex-col items-center pt-10 pb-10 gap-5'>
-            {open ? <Contenido toggleOpen={toggleOpen} open={open}/>: <div className='w-[90%] max-sm:w-[100%] flex flex-col gap-5'>
+        <div className='w-[90%] max-sm:w-full flex flex-col items-center pt-10 pb-10 gap-5'>
+            {open ? <Contenido toggleOpen={toggleOpen} open={open}/>: <div className='w-[90%] max-sm:w-[90%] flex flex-col gap-5'>
 
-        <div className='flex w-full gap-5'>
+        <div className='flex w-full gap-5 justify-center'>
             <Search/>
             <Filter/>
         </div>
-        <div className='w-full'>
+        <div className='flex w-full items-center'>
             <Activity toggleOpen={toggleOpen} open={open}/>
         </div>
             </div> }

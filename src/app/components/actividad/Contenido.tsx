@@ -6,7 +6,7 @@ interface abierto{
 }
 const Contenido = ({toggleOpen, open}:abierto) => {
   return (
-    <div className=' w-[90%] px-10 pt-5 rounded-[8px] flex flex-col gap-5'>
+    <div className=' w-[100%] px-10 pt-5 rounded-[8px] flex flex-col gap-5'>
         
     <div className='bg-[#201F22] w-[100%] h-auto px-10 pt-5 rounded-[8px]'>
         <div className='flex items-center justify-between py-5'>
@@ -17,11 +17,12 @@ const Contenido = ({toggleOpen, open}:abierto) => {
             </div>
             <div>
 
-        <p className='font-normal'>Creada el 17 de agosto 2022 a 16:34 hs.</p>
+        <p className='font-normal max-sm:hidden'>Creada el 17 de agosto 2022 a 16:34 hs.</p>
             </div>
         </div>
         <div className='w-full h-[1px] border-1 '></div>
-        <div className='font-bold py-10 flex flex-col '>
+        <p className='font-normal text-[12px] mt-3 sm:hidden'>Creada el 17 de agosto 2022 a 16:34 hs.</p>
+        <div className='font-bold py-10 max-sm:py-5 flex flex-col max-sm:gap-3'>
         <div>
 
         <p>Transferencia de dinero</p>
@@ -39,9 +40,13 @@ const Contenido = ({toggleOpen, open}:abierto) => {
         </div>
         </div>
         </div>
-        <div className='flex gap-5 self-end'>
+        <div className='flex gap-5 self-end max-sm:hidden'>
             <Link href={'/inicio'} type="button" className='bg-[#CECECE] h-[64px] w-[200px] rounded-[10px] text-black shadow-md shadow-black/10 items-center justify-center flex font-bold' >Ir al inicio</Link>
             <Link href={'/'} type="button" className='bg-[#C1FD35] h-[64px] w-[200px] rounded-[10px] text-black shadow-md shadow-black/10 items-center justify-center flex font-bold'>Descargar comprobante</Link>
+        </div>
+        <div className='flex w-full gap-5 flex-col'>
+            <Link href={'/'} type="button" className='bg-[#C1FD35] h-[64px]  rounded-[10px] text-black shadow-md shadow-black/10 items-center justify-center flex font-bold'>Descargar comprobante</Link>
+            <Link href={'/inicio'} type="button" className='bg-[#CECECE] h-[64px] rounded-[10px] text-black shadow-md shadow-black/10 items-center justify-center flex font-bold' >Ir al inicio</Link>
         </div>
     </div>
   )

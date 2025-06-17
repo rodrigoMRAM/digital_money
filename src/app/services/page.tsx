@@ -6,11 +6,11 @@ import Search from '../components/inicio/Search'
 
 export default function page() {
   return (
-    <div className='h-[100%] flex'>
+    <div className='h-screen flex'>
         <div className='hidden sm:block'>
         <Sidebar/>
         </div>
-        <div className='w-full  flex flex-col items-center pt-10 pb-10 gap-4'>
+        <div className='w-[90%] mx-auto flex flex-col items-center pt-10 pb-10 gap-4'>
         <Search/>
         <Recent/>
         </div>

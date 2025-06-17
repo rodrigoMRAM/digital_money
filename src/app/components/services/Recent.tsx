@@ -10,7 +10,7 @@ const Recent = () => {
   return (
     <>
     {step === 0  &&
-    <div className='flex w-[90%] rounded-[8px] flex-col bg-white text-black px-5 py-5'>
+    <div className='flex w-[90%] max-sm:w-full rounded-[8px] flex-col bg-white text-black px-5 py-5'>
         <p className='font-bold text-black'>Más recientes</p>
         <div className='w-full h-[1px] bg-black'></div>
         <div className='flex items-center justify-between py-3'>

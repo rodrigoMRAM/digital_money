@@ -18,7 +18,7 @@ export default function page() {
         <Button text={'Cargar dinero'}/>
         <Button text={'Pago de servicios'}/>
         </div>
-        <div className='w-[100%] flex justify-center'>
+        <div className='w-full max-sm:w-[90%] flex justify-center'>
             <Search/>
         </div>
         <div className='w-[90%]'>

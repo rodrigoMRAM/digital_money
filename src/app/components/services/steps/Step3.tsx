@@ -8,7 +8,7 @@ const Step3 = () => {
         <div className='w-[90%] h-[150px] bg-[#C1FD35] flex flex-col justify-center gap-10'>
             <div className='flex flex-col justify-center items-center gap-3'>
                 <img src="/Check-black.svg" alt="" />
-                <p className='text-[24px] text-black font-bold'>Ya realizaste tu pago</p>
+                <p className='text-[24px] text-black font-bold max-sm:text-[16px]'>Ya realizaste tu pago</p>
             </div>
             </div>
             <div className='p-10 rounded-[10px] w-[90%] bg-black flex text-black gap-10 flex-col px-12'>
@@ -27,9 +27,9 @@ const Step3 = () => {
             </div>
                 
             </div>
-            <div className='flex gap-5 w-[90%] justify-end'>
-            <Link href={'/inicio'} type="button" className='bg-[#CECECE] h-[64px] w-[200px] rounded-[10px] text-black shadow-md shadow-black/10 items-center justify-center flex font-bold' >Ir al inicio</Link>
-            <Link href={'/'} type="button" className='bg-[#C1FD35] h-[64px] w-[200px] rounded-[10px] text-black shadow-md shadow-black/10 items-center justify-center flex font-bold'>Descargar comprobante</Link>
+            <div className='flex gap-5 w-[90%] justify-end max-sm:flex-col-reverse'>
+            <Link href={'/inicio'} type="button" className='bg-[#CECECE] h-[64px] w-[200px] max-sm:w-full rounded-[10px] text-black shadow-md shadow-black/10 items-center justify-center flex font-bold' >Ir al inicio</Link>
+            <Link href={'/'} type="button" className='bg-[#C1FD35] h-[64px] w-[200px] max-sm:w-full rounded-[10px] text-black shadow-md shadow-black/10 items-center justify-center flex font-bold'>Descargar comprobante</Link>
         </div>
             </>
   )
