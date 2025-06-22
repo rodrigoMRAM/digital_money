@@ -6,6 +6,7 @@ import Search from '../components/inicio/Search'
 import Activity from '../components/inicio/Activity'
 
 export default function page() {
+  
   return (
     <div className='h-[100%] flex'>
         <div className='hidden sm:block'>

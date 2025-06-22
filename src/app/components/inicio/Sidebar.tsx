@@ -1,19 +1,20 @@
 'use client'
 
+import { useLogout } from '@/hooks/useLogout'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import React from 'react'
 
 const Sidebar = () => {
   const pathname = usePathname()
-
+   const logout = useLogout() 
   const links = [
     { href: '/inicio', label: 'Inicio' },
     { href: '/actividad', label: 'Actividad' },
     { href: '/profile', label: 'Tu perfil' },
     { href: '/depositar', label: 'Cargar dinero' },
     { href: '/services', label: 'Pagar Servicios' },
-    { href: '/tarjetas', label: 'Tarjetas' },
+    { href: '/tarjetas', label: 'Tarjetas'},
   ]
 
   return (
@@ -32,9 +33,9 @@ const Sidebar = () => {
           </li>
         ))}
         <li>
-          <Link href="" className="opacity-50 cursor-not-allowed">
+          <button onClick={() => logout.mutate()} className="cursor-pointer opacity-50 ">
             Cerrar sesión
-          </Link>
+          </button>
         </li>
       </ul>
     </div>

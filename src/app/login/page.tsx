@@ -14,6 +14,8 @@ const Page = () => {
   const user = useSelector((state: RootState) => state.auth.user)
   const token = useSelector((state: RootState) => state.auth.token)
   console.log(user, 'uusuairo', token)
+
+  console.log('nueov token: ',token)
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState<string | null>(null)
@@ -40,7 +42,7 @@ const Page = () => {
           // console.log(data)
           // Guardar token si lo devuelve, ejemplo:
           // localStorage.setItem('token', data.token)
-          router.push('/') // o la ruta que corresponda
+          router.push('/inicio') // o la ruta que corresponda
         },
         onError: (err: any) => {
           setError(err.message || 'Error al iniciar sesión')

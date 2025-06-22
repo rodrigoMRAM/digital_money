@@ -1,8 +1,16 @@
+"use client"
+
 import Image from "next/image";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import { useSelector } from "react-redux";
+import type { RootState } from '@/lib/store'
 
 export default function Home() {
+  
+  const token = useSelector((state: RootState) => state.auth.token)
+  const info = useSelector((state: RootState) => state)
+  console.log('Check token: ',info)
   return (
     <div className="flex flex-col h-screen justify-between">  
     <Navbar />

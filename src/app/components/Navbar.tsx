@@ -2,7 +2,9 @@
 import Link from 'next/link'
 import React, { useState } from 'react'
 import { usePathname } from 'next/navigation'
-
+import { useSelector } from 'react-redux'
+import type { RootState } from '@/lib/store'
+import { useLogout } from '@/hooks/useLogout'
 const menuItems = [
   { label: "Inicio", href: "/inicio" },
   { label: "Actividad", href: "/actividad" },
@@ -10,15 +12,16 @@ const menuItems = [
   { label: "Cargar dinero", href: "/depositar" },
   { label: "Pagar Servicios", href: "/services" },
   { label: "Tarjetas", href: "/tarjetas" },
-  { label: "Cerrar sesión", href: "", className: "opacity-50" },
+  { label: "asdasda sesión", href: "/", className: "opacity-50", isLogout: true },
 ]
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false)
   const pathname = usePathname()
-
+  const user = useSelector((state: RootState) => state.auth.user)
+  console.log(user)
   const handleMenuToggle = () => setMenuOpen((prev) => !prev)
-
+  const logout = useLogout()
   return (
     <div>
       <nav className='flex bg-[#201F22] w-full h-[64px] items-center justify-between pt-4 pb-4 px-4'>
@@ -28,10 +31,11 @@ const Navbar = () => {
         <div className='pointer sm:hidden' onClick={handleMenuToggle}>
           <img src={menuOpen ? "/cross.svg" : "/burger.svg"} alt="" width={32} />
         </div>
-        <div className='gap-2 md:flex items-center hidden'>
+        {user?.firstname ?<> <div className='gap-2 md:flex items-center hidden'><div className='w-[43px] h-[43px] bg-[#C1FD35] rounded-[12px] flex justify-center items-center'><p className='text-black font-bold text-[20px] '>{user.firstname.charAt(0).toUpperCase()+user.lastname.charAt(0).toUpperCase()}</p></div><p className='font-bold text-[16px] capitalize'>Hola, {user.firstname + ' ' +user.lastname}</p></div></> :<div className='gap-2 md:flex items-center hidden'>
           <Link href={'/login'} className='flex justify-center items-center w-[99px] h-[40px] border border-[#C1FD35] rounded font-bold text-[#C1FD35]'>Ingresar</Link>
           <Link href={'/login/create'} className='flex justify-center items-center w-[131px] h-[40px] border bg-[#C1FD35] text-black font-bold'>Crear cuenta</Link>
-        </div>
+        </div>}
+        
       </nav>
       {menuOpen && (
         <div className='absolute right-0 top-16 bg-[#C1FD35] w-[276px] h-[100%] z-50 rounded-b shadow-lg'>
@@ -42,17 +46,29 @@ const Navbar = () => {
             </div>
           </div>
           <ul className="text-black font-normal pt-6 flex flex-col pl-10 gap-2">
-            {menuItems.map(item => (
+           {menuItems.map(item => (
               <li key={item.label}>
-                <Link
-                  href={item.href}
-                  className={`
-                    ${pathname === item.href ? 'font-bold' : ''}
-                    ${item.className || ''}
-                  `}
-                >
-                  {item.label}
-                </Link>
+                {item.isLogout ? (
+                  <button
+                    onClick={() => logout.mutate()}
+                    className={`
+                      text-left bg-transparent border-0 p-0 cursor-pointer
+                      ${item.className || ''}
+                    `}
+                  >
+                    {item.label}
+                  </button>
+                ) : (
+                  <Link
+                    href={item.href}
+                    className={`
+                      ${pathname === item.href ? 'font-bold' : ''}
+                      ${item.className || ''}
+                    `}
+                  >
+                    {item.label}
+                  </Link>
+                )}
               </li>
             ))}
           </ul>

@@ -1,21 +1,22 @@
-// filepath: c:\Users\maciel.rodrigo\Desktop\MisProyectos\project-dh\digital_money_house\src\lib\store.ts
-import { configureStore } from '@reduxjs/toolkit'
+import { configureStore, combineReducers } from '@reduxjs/toolkit'
 import authReducer from './slices/authSlice'
 import { persistStore, persistReducer } from 'redux-persist'
-import storage from 'redux-persist/lib/storage' // defaults to localStorage
+import storage from 'redux-persist/lib/storage'
 
 const persistConfig = {
   key: 'root',
   storage,
-  whitelist: ['auth'], // solo persiste el slice auth
+  whitelist: ['auth'],
 }
 
-const persistedReducer = persistReducer(persistConfig, authReducer)
+const rootReducer = combineReducers({
+  auth: authReducer,
+})
+
+const persistedReducer = persistReducer(persistConfig, rootReducer)
 
 export const store = configureStore({
-  reducer: {
-    auth: persistedReducer,
-  },
+  reducer: persistedReducer,
 })
 
 export const persistor = persistStore(store)
