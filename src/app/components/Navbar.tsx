@@ -31,7 +31,7 @@ const Navbar = () => {
         <div className='pointer sm:hidden' onClick={handleMenuToggle}>
           <img src={menuOpen ? "/cross.svg" : "/burger.svg"} alt="" width={32} />
         </div>
-        {user?.firstname ?<> <div className='gap-2 md:flex items-center hidden'><div className='w-[43px] h-[43px] bg-[#C1FD35] rounded-[12px] flex justify-center items-center'><p className='text-black font-bold text-[20px] '>{user.firstname.charAt(0).toUpperCase()+user.lastname.charAt(0).toUpperCase()}</p></div><p className='font-bold text-[16px] capitalize'>Hola, {user.firstname + ' ' +user.lastname}</p></div></> :<div className='gap-2 md:flex items-center hidden'>
+        {user?.firstname ?<> <div className='gap-2 md:flex items-center hidden'><div className='w-[43px] h-[43px] bg-[#C1FD35] rounded-[12px] flex justify-center items-center'><p className='text-black font-bold text-[20px] '>{user.firstname.charAt(0).toUpperCase()+user.lastname.charAt(0).toUpperCase()}</p></div><p className='font-bold text-[16px] capitalize'>Hola, <Link href='/inicio'>{user.firstname + ' ' +user.lastname}</Link></p></div></> :<div className='gap-2 md:flex items-center hidden'>
           <Link href={'/login'} className='flex justify-center items-center w-[99px] h-[40px] border border-[#C1FD35] rounded font-bold text-[#C1FD35]'>Ingresar</Link>
           <Link href={'/login/create'} className='flex justify-center items-center w-[131px] h-[40px] border bg-[#C1FD35] text-black font-bold'>Crear cuenta</Link>
         </div>}
