@@ -21,19 +21,19 @@ const Section = () => {
     {cards.map((e) => (
 
     <div className='w-[90%] h-52 bg-[#201F22] rounded-[10px] flex items-center max-sm:h-[122px]'>
+            <Link href={e.link} className='w-full '>
         <div className='flex justify-between w-full px-5 cursor-pointer'>
             <div className='flex items-center gap-5'>
 
             <img src={e.icon} alt="" />
             <p className='font-bold text-[#C1FD35]'>{e.text}</p>
             </div>
-            <Link href={e.link}>
             <div>
                 <img src="/arrowGreen.svg" alt="" />
             </div>
-            </Link>
 
         </div>
+            </Link>
     </div>
     ))}
     </>

@@ -3,11 +3,12 @@ import Cards from 'react-credit-cards-2';
 import 'react-credit-cards-2/dist/es/styles-compiled.css';
 import { useState } from 'react';
 import Sidebar from '@/app/components/inicio/Sidebar';
+import { useAddCard } from '@/hooks/useAddCard';
 
 
 
 const CardCredit = () => {
-
+    const addCard = useAddCard()
     const [cardData, setCardData] = useState({
         number: '',
         name: "",
@@ -32,27 +33,32 @@ const CardCredit = () => {
         })
     }
 
-    // const handleSubmit = (e:React.FormEvent<HTMLFormElement>)=>{
-    //     e.preventDefault()
-    //     //validar que los campos no esten vacios
-    //     if([number,name,expiry,cvc].includes("")){
-    //         //mostrar un mensaje de error
-    //         toast.error("All fields are required")
-    //         return 
-
-    //     }
-    //     //limpiar el estado
-    //     setCardData({
-    //         number:"",
-    //         name:"",
-    //         expiry:"",
-    //         cvc:"",
-    //         focus: ""
-
-    //     })
-    //     dispatch({type: "CLEAR_CART", payload: {} as CarProduct})
-    // }
-
+    const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    if ([number, name, expiry, cvc].some(val => val.trim() === "")) {
+        alert("Todos los campos son obligatorios")
+        return
+    }
+    // Formatear expiry: "MMYY" -> "MM/YYYY"
+    let formattedExpiry = expiry
+    if (/^\d{4}$/.test(expiry)) {
+        formattedExpiry = expiry.slice(0, 2) + '/20' + expiry.slice(2)
+    }
+    addCard.mutate({
+        cod: Number(cvc),
+        expiration_date: formattedExpiry,
+        first_last_name: name,
+        number_id: Number(number)
+    })
+    setCardData({
+        number: "",
+        name: "",
+        expiry: "",
+        cvc: "",
+        focus: ""
+    })
+}
+console.log(cardData)
     return (
         <div className='h-[100%] flex max-sm:h-[900px]'>
             <div className='hidden sm:flex '>
@@ -70,10 +76,10 @@ const CardCredit = () => {
                             focused={cardData.focus as any}
                             />
                     </div>
-                    <form className='text-black w-full flex flex-col items-center gap-5 mt-5 max-sm:px-5'>
+                    <form className='text-black w-full flex flex-col items-center gap-5 mt-5 max-sm:px-5' onSubmit={handleSubmit}>
                         <div className='flex gap-10 w-[70%] max-sm:w-[100%] max-sm:flex-col h-[100%]'>
                             <div className='w-1/2 max-sm:w-[100%]'>
-                                <input type="text" name='number' placeholder='Número de la tarjeta*' id='number' value={number} onChange={handleInputChange} onFocus={handleInputFocus} className=' h-[64px] shadow-xl rounded-[10px] w-full' />
+                                <input type="text" name='number' placeholder='Número de la tarjeta*' id='number' maxLength={16} value={number} onChange={handleInputChange} onFocus={handleInputFocus} className=' h-[64px] shadow-xl rounded-[10px] w-full' />
                             </div>
                             <div className='w-1/2 max-sm:w-[100%]'>
                                 <input type="text" name='name' id='name' placeholder='Nombre y apellido*' value={name} onChange={handleInputChange} onFocus={handleInputFocus} className='shadow-xl  h-[64px] rounded-[10px] w-full' />
@@ -82,11 +88,15 @@ const CardCredit = () => {
                         {/* Grupo */}
                         <div className='flex gap-10  w-[70%] max-sm:w-[100%] max-sm:flex-col'>
                             <div className='w-1/2 max-sm:w-[100%]'>
-                                <input type="text" name='expiry' placeholder='Fecha de vencimiento*' id='expiry' value={expiry} onChange={handleInputChange} onFocus={handleInputFocus} className='shadow-xl  h-[64px] rounded-[10px] w-full' /> </div>
+                                <input type="text" name='expiry' placeholder='Fecha de vencimiento*' maxLength={4} id='expiry' value={expiry} onChange={handleInputChange} onFocus={handleInputFocus} className='shadow-xl  h-[64px] rounded-[10px] w-full' />
+                            </div>
                             <div className='w-1/2 flex flex-col gap-5 max-sm:w-[100%]'>
-                                <input type="text" name='cvc' id='' placeholder='Código de seguridad*' value={cvc} onChange={handleInputChange} onFocus={handleInputFocus} className='shadow-xl rounded-[10px] h-[64px] w-full' />
-                                <button type="submit" className='h-[64px] w-full bg-[#CECECE] rounded-[10px] font-bold'>Continuar</button>
-
+                                <input type="text" name='cvc' id='cvc' placeholder='Código de seguridad*' maxLength={3} value={cvc} onChange={handleInputChange} onFocus={handleInputFocus} className='shadow-xl rounded-[10px] h-[64px] w-full' />
+                                <button type="submit" className='h-[64px] w-full bg-[#CECECE] rounded-[10px] font-bold'>
+                                    {addCard.isPending ? "Agregando..." : "Continuar"}
+                                </button>
+                                {addCard.isError && <p className="text-red-500">Error: {(addCard.error as any)?.message}</p>}
+                                {addCard.isSuccess && <p className="text-green-600">¡Tarjeta agregada!</p>}
                             </div>
                         </div>
                     </form>

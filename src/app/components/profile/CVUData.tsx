@@ -1,12 +1,15 @@
 "use client"
 import React, { useState } from 'react'
 import { copyToClipboard } from './copyToClipboard';
+import { useAccount } from '@/hooks/userDataBank';
 
 const CVUData = () => {
+  const { data: account } = useAccount();
+  console.log(account?.alias)
+
+  const [copied, setCopied] = useState(false);
 
 const handleCopy = async (text:string) => {
-  console.log(text)
-  const [copied, setCopied] = useState(false);
     await copyToClipboard(text);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
@@ -19,10 +22,10 @@ const handleCopy = async (text:string) => {
     <div>
 
         <p className='text-[#C1FD35] font-bold'>CVU</p>
-        <p className='text-[#EEEAEA]'>0000002100075320000000</p>
+        <p className='text-[#EEEAEA]'>{account?.cvu}</p>
     </div>
     <div>
-        <img src='/copy.svg' alt="" onClick={()=> handleCopy('0000002100075320000000')}/>
+        <img src='/copy.svg' alt="" className='cursor-pointer' onClick={()=> handleCopy(`${account?.cvu}`)}/>
     </div>
         </div>
         <div className='h-[1px] w-full bg-white sm:hidden'></div>
@@ -30,10 +33,10 @@ const handleCopy = async (text:string) => {
 <div>
     
         <p className='text-[#C1FD35] font-bold'>Alias</p>
-        <p className='text-[#EEEAEA]'>estealiasnoexiste</p>
+        <p className='text-[#EEEAEA]'>{account?.alias}</p>
 </div>
         <div>
-        <img src='/copy.svg' alt="" />
+        <img src='/copy.svg' alt="" className='cursor-pointer' onClick={()=> handleCopy(`${account?.alias}`)} />
 
         </div>
         </div>

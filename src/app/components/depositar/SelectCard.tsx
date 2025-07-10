@@ -1,17 +1,48 @@
 "use client"
+import { useDeposit } from '@/hooks/useDeposit';
+import { useListCard } from '@/hooks/useListCard';
 import Link from 'next/link'
 import React, { useState } from 'react'
 
 const SelectCard = () => {
-      const [checked, setChecked] = useState(false);
+        const [checkedCards, setCheckedCards] = useState<number[]>([])
+
       const [step , setStep]  = useState(0) 
       const [value, setValue] = useState(null)
+      const { data, isLoading, error } = useListCard()
+      const depositMutation = useDeposit()
+        const selectedCard = data?.find(card => card.id === checkedCards[0])
+
       const increaseStep =()=>{
         setStep( step+ 1)
       }
     const handleChange = (e:any)=>{
         setValue(e.target.value)
     }
+
+     const handleCheckbox = (cardId: number) => {
+    setCheckedCards(prev =>
+      prev.includes(cardId)
+        ? prev.filter(id => id !== cardId)
+        : [...prev, cardId]
+    )
+  }
+
+   const handleDeposit = () => {
+    const amount = Number(value)
+    if (!amount || isNaN(amount)) {
+      alert('Ingresa un monto válido')
+      return
+    }
+    depositMutation.mutate({
+      amount,
+      dated: new Date().toISOString(),
+      origin: 'Tarjeta', // o el valor que corresponda
+      // destination se autocompleta con el cvu del account
+    })
+    increaseStep()
+  }
+
   return (
     <>
     {step === 0 && <>
@@ -19,71 +50,33 @@ const SelectCard = () => {
         <p className='text-[#C1FD35] font-bold text-[24px]'>Seleccionar tarjeta</p>
         <div className='p-10 rounded-[10px] w-[100%] bg-white flex text-black gap-2 flex-col px-7'>
         <p className='font-bold'>Tus tarjetas</p>
-        <div className='flex justify-between items-center'>
-          <div className='flex items-center gap-3'>
-          <div className='w-8 h-8 rounded-full bg-[#C1FD35]'></div>
-          <p>Terminada en 0000</p>
-          </div>
-          <div className='flex flex-col items-end'>
-           <label className="flex items-center gap-3 cursor-pointer select-none">
-      <input
-        type="checkbox"
-        checked={checked}
-        onChange={() => setChecked(!checked)}
-        className="hidden"
-        />
-      <span className="w-6 h-6 rounded-full border-2 border-gray-600 flex items-center justify-center transition">
-        {checked && (
-            <span className="w-3 h-3 rounded-full bg-gray-600" />
-        )}
-      </span>
-    </label>
-          </div>
-        </div>
-        <div className='w-full h-[1px] bg-[#3A393E]'></div>
-        <div className='flex justify-between items-center'>
-          <div className='flex items-center gap-3'>
-          <div className='w-8 h-8 rounded-full bg-[#C1FD35]'></div>
-          <p>Terminada en 0000</p>
-          </div>
-          <div className='flex flex-col items-end'>
-             <label className="flex items-center gap-3 cursor-pointer select-none">
-      <input
-        type="checkbox"
-        checked={checked}
-        onChange={() => setChecked(!checked)}
-        className="hidden"
-        />
-      <span className="w-6 h-6 rounded-full border-2 border-gray-600 flex items-center justify-center transition">
-        {checked && (
-          <span className="w-3 h-3 rounded-full bg-gray-600" />
-        )}
-      </span>
-    </label>
-          </div>
-        </div>
-        <div className='w-full h-[1px] bg-[#3A393E]'></div>
-        <div className='flex justify-between items-center'>
-          <div className='flex items-center gap-3'>
-          <div className='w-8 h-8 rounded-full bg-[#C1FD35]'></div>
-          <p>Terminada en 0000</p>
-          </div>
-          <div className='flex flex-col items-end'>
-             <label className="flex items-center gap-3 cursor-pointer select-none">
-      <input
-        type="checkbox"
-        checked={checked}
-        onChange={() => setChecked(!checked)}
-        className="hidden"
-        />
-      <span className="w-6 h-6 rounded-full border-2 border-gray-600 flex items-center justify-center transition">
-        {checked && (
-            <span className="w-3 h-3 rounded-full bg-gray-600" />
-        )}
-      </span>
-    </label>
-          </div>
-        </div>
+         {(!data || data.length === 0) && <p className="text-gray-500">No tienes tarjetas asociadas</p>}
+              {data && data.map(card => (
+                <>
+                <div className='flex justify-between items-center' key={card.id}>
+                  <div className='flex items-center gap-3'>
+                    <div className='w-8 h-8 rounded-full bg-[#C1FD35]'></div>
+                    <p>Terminada en {card.number_id.toString().slice(-4)}</p>
+                  </div>
+                  <div className='flex flex-col items-end'>
+                    <label className="flex items-center gap-3 cursor-pointer select-none">
+                      <input
+                        type="checkbox"
+                        checked={checkedCards.includes(card.id)}
+                        onChange={() => handleCheckbox(card.id)}
+                        className="hidden"
+                      />
+                      <span className="w-6 h-6 rounded-full border-2 border-gray-600 flex items-center justify-center transition">
+                        {checkedCards.includes(card.id) && (
+                          <span className="w-3 h-3 rounded-full bg-gray-600" />
+                        )}
+                      </span>
+                    </label>
+                  </div>
+                </div>
+                <div className='w-full h-[1px] bg-[#3A393E] max-sm:bg-[#EEEAEA]'></div>
+                        </>
+              ))}
   
        
     </div>
@@ -143,7 +136,7 @@ const SelectCard = () => {
                 </div>
                 <div>
 
-            <p className='text-white font-bold'>$300</p>
+            <p className='text-white font-bold'>${value}</p>
                 </div>
             </div>
             <div>
@@ -151,17 +144,17 @@ const SelectCard = () => {
                 <p className='text-white font-bold text-[20px]'>Cuenta propia</p>
             </div>
             <div className='text-white'>
-                <p>Brubank</p>
-                <p>CVU: 0000002100075990000000</p>
+                <p>Tarjeta</p>
+                <p>{selectedCard ? selectedCard.number_id : 'Selecciona una tarjeta'}</p>
             </div>
             <div className='flex justify-end max-sm:hidden'>
 
-            <button className='w-[250px] bg-[#C1FD35] h-[64px] rounded-[10px] font-bold cursor-pointer' onClick={increaseStep}>Continuar</button>
+            <button className='w-[250px] bg-[#C1FD35] h-[64px] rounded-[10px] font-bold cursor-pointer' onClick={handleDeposit}>Continuar</button>
             </div>
         </div>
         <div className='w-[90%] flex justify-end sm:hidden'>
 
-            <button className='w-[250px] bg-[#C1FD35] h-[64px] rounded-[10px] font-bold cursor-pointer text-black' onClick={increaseStep}>Continuar</button>
+            <button className='w-[250px] bg-[#C1FD35] h-[64px] rounded-[10px] font-bold cursor-pointer text-black' onClick={handleDeposit}>Continuar</button>
             </div>
         </>
         }
@@ -177,8 +170,14 @@ const SelectCard = () => {
             </div>
             <div className='p-10 rounded-[10px] w-[90%] bg-black flex text-black gap-10 flex-col px-12'>
                 <div>
-            <p className='text-white max-sm:text-[12px]'>17 de agosto 2022 a 16:34 hs.</p>
-            <p className='text-[#C1FD35] font-bold'>$300</p>
+            <p className='text-white max-sm:text-[12px]'> {new Date().toLocaleString('es-AR', {
+          day: '2-digit',
+          month: 'long',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        })}</p>
+            <p className='text-[#C1FD35] font-bold'>$ {value}</p>
                 </div>
            
             <div>
@@ -187,7 +186,7 @@ const SelectCard = () => {
             </div>
             <div className='text-white'>
                 <p>Brubank</p>
-                <p className='max-sm:text-[12px]'>CVU: 0000002100075990000000</p>
+                <p className='max-sm:text-[12px]'>{selectedCard ? selectedCard.number_id : 'Selecciona una tarjeta'}</p>
             </div>
                 
             </div>

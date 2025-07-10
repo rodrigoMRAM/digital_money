@@ -16,8 +16,8 @@ export default function page() {
         <AvailableMoney/>
         <div className='flex w-[90%]  items-center justify-between max-sm:flex-col max-sm:gap-5'>
 
-        <Button text={'Cargar dinero'}/>
-        <Button text={'Pago de servicios'}/>
+        <Button url={'/depositar'} text={'Cargar dinero'}/>
+        <Button url={'/services'} text={'Pago de servicios'}/>
         </div>
         <div className='w-full max-sm:w-[90%] flex justify-center'>
             <Search/>
