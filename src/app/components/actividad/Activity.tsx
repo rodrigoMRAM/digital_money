@@ -1,118 +1,226 @@
 "use client"
+import { useTransactionList } from '@/hooks/useTransactionList';
 import React, { useState } from 'react'
+import type { Transaction } from '@/hooks/useTransactionList'
 
 interface props  {
-    toggleOpen : () => void;
-    open : boolean;
+  toggleOpen : () => void;
+  open : boolean;
+  setOpen: (open: boolean) => void; // <-- agrega esta línea
+  selectedFilter: string;
+  setSelectedFilter: (filter: string) => void;
+  currentPage: number;
+  setCurrentPage: (page: number) => void;
+  onTransactionClick: (transactionId: number) => void;
+  searchText: string
 }
 
-const Activity = ({toggleOpen}:props) => {
+const filtros = [
+  'Hoy',
+  'Ayer',
+  'Última semana',
+  'Últimos 15 días',
+  'Último mes',
+  'Último año'
+]
 
- const [open, setOpen] = useState(false)
-    const handleClose = ()=>{
-        setOpen(!open)
+function filterByDate(transactions: Transaction[], filter: string){
+  const now = new Date()
+  return transactions.filter(tx => {
+    const txDate = new Date(tx.dated)
+    switch (filter) {
+      case 'Hoy':
+        return txDate.toDateString() === now.toDateString()
+      case 'Ayer': {
+        const ayer = new Date(now)
+        ayer.setDate(now.getDate() - 1)
+        return txDate.toDateString() === ayer.toDateString()
+      }
+      case 'Última semana': {
+        const semana = new Date(now)
+        semana.setDate(now.getDate() - 7)
+        return txDate >= semana && txDate <= now
+      }
+      case 'Últimos 15 días': {
+        const quince = new Date(now)
+        quince.setDate(now.getDate() - 15)
+        return txDate >= quince && txDate <= now
+      }
+      case 'Último mes': {
+        const mes = new Date(now)
+        mes.setMonth(now.getMonth() - 1)
+        return txDate >= mes && txDate <= now
+      }
+      case 'Último año': {
+        const year = new Date(now)
+        year.setFullYear(now.getFullYear() - 1)
+        return txDate >= year && txDate <= now
+      }
+      default:
+        return true
+    }
+  })
+}
+
+const Activity = ({
+  toggleOpen,
+  open,
+  setOpen, // <-- agrega aquí
+  selectedFilter,
+  setSelectedFilter,
+  currentPage,
+  setCurrentPage,
+  onTransactionClick,
+  searchText
+}: props)=> {
+
+  // const [selectedFilter, setSelectedFilter] = useState('Últimos 15 días')
+  // const [pendingFilter, setPendingFilter] = useState(selectedFilter)
+
+  const { data, isLoading, error } = useTransactionList();
+  console.log(data)
+  const handleClose = ()=> setOpen(!open)
+  const handleToggle = ()=> toggleOpen()
+
+  const handleApply = () => {
+  
+    setOpen(false)
+    setCurrentPage(1) // Reinicia a la primera página al aplicar filtro
   }
 
-   const handleToggle = ()=>{
-        toggleOpen()
-    }
-    
+  // Filtra por fecha y luego por texto de búsqueda
+  const filteredData = data
+    ? filterByDate(data, selectedFilter)
+        .filter(tx =>
+          tx.description.toLowerCase().includes(searchText.toLowerCase())
+        )
+        .sort((a, b) => new Date(b.dated).getTime() - new Date(a.dated).getTime())
+    : []
+  const itemsPerPage = 10
+  const totalPages = Math.ceil(filteredData.length / itemsPerPage)
+  const paginatedData = filteredData.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage)
 
   return (
     <>
-     <div className='p-10 rounded-[10px] w-[100%] bg-white flex text-black gap-2 flex-col px-7'>
-      <div className='flex w-full justify-between pb-5'>
-
-        <p className='font-bold'>Tu actividad</p>
-        <div className="hidden max-sm:relative max-sm:inline-block">
-      {/* Botón de Filtrar */}
-      <div className="rounded-[10px] flex justify-around items-center cursor-pointer gap-3" onClick={handleClose}>
-        <p className="text-black font-bold">Filtrar</p>
-        <img src="/filter.svg" alt="Icono filtro" />
-      </div>
-
-      {/* Dropdown */}
-      {open && <div className="absolute right-0 top-full mt-2 w-[300px] bg-[#EEEAEA] shadow-lg rounded z-50 h-auto py-3">
-        <div className="flex justify-between  px-4 py-2">
-          <div className='flex gap-1'>
-
-          <p className='text-black font-bold '>Período</p>
-            <img src="/blackKey.svg" alt="icono" />
-          </div>
-          <div className="flex items-center gap-2">
-            <span className='text-black opacity-50'>Borrar filtros</span>
-          </div>
-        </div>
-        <div className='h-[1px] w-full bg-black max-sm:bg-[#EEEAEA]'></div>
-        <div className="flex flex-col gap-2 px-4">
-          {[
-            'Hoy',
-            'Ayer',
-            'Última semana',
-            'Últimos 15 días',
-            'Último mes',
-            'Último año'
-          ].map((label) => (
-            <div key={label} className="flex justify-between items-center text-black opacity-50 py-1">
-              <p>{label}</p>
-              <input type="checkbox" />
+      <div className='p-10 rounded-[10px] w-full bg-white flex text-black gap-2 flex-col px-7'>
+        <div className='flex w-full justify-between pb-5'>
+          <p className='font-bold'>Tu actividad</p>
+          <div className="hidden max-sm:relative max-sm:inline-block">
+            {/* Botón de Filtrar */}
+            <div className="rounded-[10px] flex justify-around items-center cursor-pointer gap-3" onClick={handleClose}>
+              <p className="text-black font-bold">Filtrar</p>
+              <img src="/filter.svg" alt="Icono filtro" />
             </div>
-          ))}
-          <div className="flex justify-between items-center">
-            <p className='text-black opacity-50'>Otro período</p>
-            <img src="/dropdown.svg" alt="" />
+            {/* Dropdown */}
+            {open && (
+              <div className="absolute right-0 top-full mt-2 w-[300px] bg-[#EEEAEA] shadow-lg rounded z-50 h-auto py-3">
+                <div className="flex justify-between px-4 py-2">
+                  <div className='flex gap-1'>
+                    <p className='text-black font-bold'>Período</p>
+                    <img src="/blackKey.svg" alt="icono" />
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span
+                      className='text-black opacity-50 cursor-pointer'
+                      onClick={() => setSelectedFilter('Hoy')}
+                    >
+                      Borrar filtros
+                    </span>
+                  </div>
+                </div>
+                <div className='h-[1px] w-full bg-black max-sm:bg-[#EEEAEA]'></div>
+                <div className="flex flex-col gap-2 px-4">
+                  {filtros.map((label) => (
+                    <div key={label} className="flex justify-between items-center text-black opacity-80 py-1">
+                      <p>{label}</p>
+                      <input
+                        type="checkbox"
+                        checked={selectedFilter === label}
+                        onChange={() => setSelectedFilter(label)}
+                        className="accent-[#C1FD35] w-5 h-5"
+                      />
+                    </div>
+                  ))}
+                  <div className="flex justify-between items-center">
+                    <p className='text-black opacity-50'>Otro período</p>
+                    <img src="/dropdown.svg" alt="" />
+                  </div>
+                </div>
+                <div className='flex justify-center pt-3'>
+                  <button
+                    className='w-[90%] flex h-[37px] bg-[#C1FD35] text-black font-bold items-center justify-center rounded-[10px] cursor-pointer '
+                    onClick={handleApply}
+                  >
+                    Aplicar
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
         </div>
-        <div className='flex justify-center pt-3'>
-
-        <button className='w-[90%] flex h-[37px] bg-[#C1FD35] text-black font-bold items-center justify-center rounded-[10px] '>Aplicar</button>
-        </div>
-      </div>}
-      
-
-
-    </div>
+        {/* Lista de transacciones filtradas y paginadas */}
+        {isLoading && <p className="text-center text-gray-500 py-10">Cargando...</p>}
+        {error && <p className="text-center text-red-500 py-10">Error al cargar actividad</p>}
+        {paginatedData.length === 0 ? (
+          <p className="text-center text-gray-500 py-10">No hay actividad en este período</p>
+        ) : (
+          paginatedData.map((datos) => {
+            const fecha = new Date(datos.dated)
+            const diasSemana = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado']
+            const diaSemana = diasSemana[fecha.getDay()]
+            return (
+              <div className='flex justify-between items-center' key={datos.id}>
+                <div className='flex items-center gap-3'>
+                  <div className='w-8 h-8 rounded-full bg-[#C1FD35]'></div>
+                  <p
+                    onClick={() => onTransactionClick(datos.id)} // <-- llama al handler con el id
+                    className="cursor-pointer"
+                  >
+                    {datos.description}
+                  </p>
+                </div>
+                <div className='flex flex-col items-end'>
+                  <p>
+                    {datos.amount < 0 ? '-' : '+'}${' '}
+                    {Math.abs(datos.amount).toLocaleString('es-AR', { minimumFractionDigits: 2 })}
+                  </p>
+                  <p className='opacity-40'>{diaSemana}</p>
+                </div>
+              </div>
+            )
+          })
+        )}
+        {/* Paginado */}
+        {totalPages > 1 && (
+          <div className='flex justify-center gap-2 mt-4'>
+            <button
+              className='px-3 py-1 rounded bg-[#EEEAEA] text-black font-bold'
+              onClick={() => setCurrentPage(currentPage - 1)}
+              disabled={currentPage === 1}
+            >
+              Anterior
+            </button>
+            {Array.from({ length: totalPages }, (_, i) => (
+              <button
+                key={i + 1}
+                className={`px-3 py-1 rounded ${currentPage === i + 1 ? 'bg-[#C1FD35] text-black font-bold' : 'bg-[#EEEAEA] text-black'}`}
+                onClick={() => setCurrentPage(i + 1)}
+              >
+                {i + 1}
+              </button>
+            ))}
+            <button
+              className='px-3 py-1 rounded bg-[#EEEAEA] text-black font-bold'
+              onClick={() => setCurrentPage(currentPage + 1)}
+              disabled={currentPage === totalPages}
+            >
+              Siguiente
+            </button>
+          </div>
+        )}
+        <div className='w-full h-[1px] bg-[#3A393E] max-sm:bg-[#EEEAEA]'></div>
       </div>
-        <div className='flex justify-between items-center'>
-          <div className='flex items-center gap-3'>
-          <div className='w-8 h-8 rounded-full bg-[#C1FD35]'></div>
-          <p onClick={handleToggle}>Transferiste a Rodrigo</p>
-          </div>
-          <div className='flex flex-col items-end'>
-            <p>-$ 1265,57</p>
-            <p className='opacity-40'>sabado</p>
-          </div>
-        </div>
-        <div className='w-full h-[1px] bg-[#3A393E] max-sm:bg-[#EEEAEA]'></div>
-        <div className='flex justify-between items-center'>
-          <div className='flex items-center gap-3'>
-          <div className='w-8 h-8 rounded-full bg-[#C1FD35]'></div>
-          <p>Transfereriste a Consorcio</p>
-          </div>
-          <div className='flex flex-col items-end'>
-            <p>-$ 1265,57</p>
-            <p className='opacity-40'>sabado</p>
-          </div>
-        </div>
-        <div className='w-full h-[1px] bg-[#3A393E] max-sm:bg-[#EEEAEA]'></div>
-        <div className='flex justify-between items-center'>
-          <div className='flex items-center gap-3'>
-          <div className='w-8 h-8 rounded-full bg-[#C1FD35]'></div>
-          <p>Ingresaste dinero</p>
-          </div>
-          <div className='flex flex-col items-end'>
-            <p>-$ 1265,57</p>
-            <p className='opacity-40'>sabado</p>
-          </div>
-        </div>
-        <div className='w-full h-[1px] bg-[#3A393E] max-sm:bg-[#EEEAEA]'></div>
-        <div className='flex justify-center'>
-            <p>1 2 3 4 5 6 7 8</p>
-        </div>
-       
-    </div>
     </>
-    
   )
 }
 

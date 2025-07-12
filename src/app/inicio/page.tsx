@@ -1,4 +1,5 @@
-import React from 'react'
+"use client"
+import React, { useState } from 'react'
 import Sidebar from '../components/inicio/Sidebar'
 import AvailableMoney from '../components/inicio/AvailableMoney'
 import Button from '../components/inicio/Button'
@@ -6,6 +7,7 @@ import Search from '../components/inicio/Search'
 import Activity from '../components/inicio/Activity'
 
 export default function page() {
+      const [searchText, setSearchText] = useState('')
   
   return (
     <div className='h-[100%] flex'>
@@ -20,7 +22,8 @@ export default function page() {
         <Button url={'/services'} text={'Pago de servicios'}/>
         </div>
         <div className='w-full max-sm:w-[90%] flex justify-center'>
-            <Search/>
+                                 <Search searchText={searchText} setSearchText={setSearchText} />
+
         </div>
         <div className='w-[90%]'>
             <Activity/>

@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { useSelector } from "react-redux";
 import type { RootState } from '@/lib/store'
-type Transaction = {
+export type Transaction = {
   account_id: number
   amount: number
   dated: string
