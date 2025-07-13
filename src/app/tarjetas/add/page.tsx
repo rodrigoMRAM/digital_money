@@ -65,6 +65,7 @@ console.log(cardData)
                 <Sidebar />
             </div>
             <div className='w-[90%] my-5 max-sm:w-[90%] flex flex-col items-center pt-10 pb-10 gap-4 mx-10 bg-white rounded-[10px]'>
+                
             <div className='flex flex-col w-full'>
 
                     <div>

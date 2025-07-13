@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import Navbar from '../components/login/Navbar'
 import Footer from '../components/Footer'
 import Link from 'next/link'
@@ -22,7 +22,16 @@ const Page = () => {
   const router = useRouter()
 
   const { mutate, isPending } = useLogin()
+   const emailRef = useRef<HTMLInputElement>(null)
+  const passwordRef = useRef<HTMLInputElement>(null)
 
+  useEffect(() => {
+    if (step === 1) {
+      emailRef.current?.focus()
+    } else if (step === 2) {
+      passwordRef.current?.focus()
+    }
+  }, [step])
   const handleNextStep = () => {
     if (!email) {
       setError('Por favor ingresa tu correo')
@@ -32,7 +41,8 @@ const Page = () => {
     setStep(2)
   }
 
-  const handleLogin = () => {
+  const handleLogin = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault() 
     setError(null)
 
     mutate(
@@ -56,18 +66,19 @@ const Page = () => {
       
        <div className="flex flex-col items-center justify-center h-full gap-4 sm:justify-start sm:mt-[100px]">
       {step === 1 && (
-        <>
+        <form onSubmit={handleNextStep} className="flex flex-col gap-4">
           <p className="font-bold">¡Hola! Ingresá tu e-mail</p>
           <input
             type="email"
             name="email"
+            ref={emailRef}
             placeholder="Correo electrónico"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             className="w-[360px] h-[64px] bg-white rounded text-black pl-4"
           />
           <button
-            onClick={handleNextStep}
+            type="submit"
             className="w-[360px] h-[64px] rounded-[10px] border border-black px-[20px] gap-[10px] bg-[#C1FD35] flex justify-center items-center text-black font-bold outline-0"
           >
             Continuar
@@ -79,14 +90,15 @@ const Page = () => {
             Crear cuenta
           </Link>
           {error && <p className="text-red-500">{error}</p>}
-        </>
+        </form>
       )}
 
       {step === 2 && (
-        <>
+        <form onSubmit={handleLogin} className="flex flex-col gap-4">
           <p className="font-bold text-xl">Ingresá tu contraseña</p>
           <input
             type="password"
+             ref={passwordRef}
             name="password"
             placeholder="Contraseña"
             value={password}
@@ -94,14 +106,14 @@ const Page = () => {
             className="w-[360px] h-[64px] bg-white rounded text-black pl-4 text-2xl"
           />
           <button
-            onClick={handleLogin}
+            type="submit"
             disabled={isPending}
-            className="w-[360px] h-[64px] rounded-[10px] border border-black px-[20px] gap-[10px] bg-[#C1FD35] flex justify-center items-center text-black font-bold outline-0 "
+            className="w-[360px] h-[64px] rounded-[10px] border border-black px-[20px] gap-[10px] bg-[#C1FD35] flex justify-center items-center text-black font-bold outline-0"
           >
             {isPending ? 'Ingresando...' : 'Continuar'}
           </button>
           {error && <p className="text-red-500">{error}</p>}
-        </>
+        </form>
       )}
     </div>
 

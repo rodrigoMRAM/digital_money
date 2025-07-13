@@ -47,7 +47,7 @@ const login = async (credentials: LoginInput): Promise<LoginResponse> => {
 
   if (!res.ok) {
     const error = await res.json()
-    throw new Error(error.message || 'Login failed')
+    throw new Error(error.message || 'Credenciales incorrectas')
   }
 
   return res.json()

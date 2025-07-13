@@ -6,10 +6,12 @@ import Footer from '../components/Footer'
 
 export default function LoginLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex flex-col h-[100%] justify-between bg-[#eeeae9]">
+    <div className="flex flex-col min-h-screen justify-between bg-[#eeeae9]">
       <Navbar />
       
+        <main className="flex-grow">
         {children}
+      </main> 
       
       <Footer />
     </div>

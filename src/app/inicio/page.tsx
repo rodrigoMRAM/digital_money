@@ -14,7 +14,11 @@ export default function page() {
         <div className='hidden sm:block'>
         <Sidebar/>
         </div>
-        <div className='w-[80%]  max-sm:w-[100%] flex flex-col items-center pt-10 pb-10 gap-4'>
+        <div className='w-[80%]  max-sm:w-[100%] flex flex-col items-center sm:pt-10 pb-10 gap-4'>
+        <div className='flex max-sm:w-[90%] pt-6 sm:hidden gap-2'>
+        <img src="/arrow.svg" alt="" />
+        <p className='text-black text-[20px] underline'>Inicio</p>
+        </div>
         <AvailableMoney/>
         <div className='flex w-[90%]  items-center justify-between max-sm:flex-col max-sm:gap-5'>
 

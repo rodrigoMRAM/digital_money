@@ -16,8 +16,13 @@ const Contenido = ({toggleOpen, open, transactionId}: ContenidoProps) => {
   if (!data) return null
 
   return (
-    <div className=' w-[100%] px-10 pt-5 rounded-[8px] flex flex-col gap-5'>
+    <div className=' w-[100%] px-10 sm:pt-5 rounded-[8px] flex flex-col gap-5'>
+      <div className='flex max-sm:w-[90%] pt-6 sm:hidden gap-2'>
+        <img src="/arrow.svg" alt="" />
+        <p className='text-black text-[20px] underline'>Tu actividad</p>
+        </div>
       <div className='bg-[#201F22] w-[100%] h-auto px-10 pt-5 rounded-[8px]'>
+        
         <div className='flex items-center justify-between py-5'>
           <div className='flex items-center gap-5'>
             <img src="/check.svg" alt="" width={'27px'} />

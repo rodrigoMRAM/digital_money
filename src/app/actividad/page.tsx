@@ -24,11 +24,11 @@ export default function page() {
   }
 
   return (
-    <div className='h-[100%] w-full flex'>
+    <div className='flex flex-1 w-full items-stretch'>
       <div className='hidden sm:flex'>
         <Sidebar/>
       </div>
-      <div className='w-[90%] max-sm:w-full flex flex-col items-center pt-10 pb-10 gap-5'>
+      <div className='w-[90%] max-sm:w-full flex flex-col items-center sm:pt-10 pb-10 gap-5'>
         {open && selectedTransactionId !== null ? (
           <Contenido
             toggleOpen={toggleOpen}
@@ -37,6 +37,10 @@ export default function page() {
           />
         ) : (
           <div className='w-[90%] max-sm:w-[90%] flex flex-col gap-5'>
+            <div className='flex max-sm:w-[90%] pt-6 sm:hidden gap-2'>
+        <img src="/arrow.svg" alt="" />
+        <p className='text-black text-[20px] underline'>Tu actividad</p>
+        </div>
             <div className='flex w-full gap-5 justify-center'>
               <Search searchText={searchText} setSearchText={setSearchText} />
               <Filter selectedFilter={selectedFilter} setSelectedFilter={setSelectedFilter} />

@@ -99,10 +99,10 @@ const Activity = ({
   const itemsPerPage = 10
   const totalPages = Math.ceil(filteredData.length / itemsPerPage)
   const paginatedData = filteredData.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage)
-
+      console.log(paginatedData)
   return (
     <>
-      <div className='p-10 rounded-[10px] w-full bg-white flex text-black gap-2 flex-col px-7'>
+      <div className='p-10 rounded-[10px] w-full bg-white flex text-black gap-2 flex-col px-7 h-[100%]'>
         <div className='flex w-full justify-between pb-5'>
           <p className='font-bold'>Tu actividad</p>
           <div className="hidden max-sm:relative max-sm:inline-block">
@@ -130,6 +130,7 @@ const Activity = ({
                 </div>
                 <div className='h-[1px] w-full bg-black max-sm:bg-[#EEEAEA]'></div>
                 <div className="flex flex-col gap-2 px-4">
+
                   {filtros.map((label) => (
                     <div key={label} className="flex justify-between items-center text-black opacity-80 py-1">
                       <p>{label}</p>
@@ -141,6 +142,7 @@ const Activity = ({
                       />
                     </div>
                   ))}
+
                   <div className="flex justify-between items-center">
                     <p className='text-black opacity-50'>Otro período</p>
                     <img src="/dropdown.svg" alt="" />

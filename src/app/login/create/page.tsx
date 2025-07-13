@@ -4,6 +4,54 @@ import React, { useState } from 'react'
 import Link from 'next/link'
 import { useCreateUser } from '@/hooks/useRegister'
 
+const validateFields = ({
+  firstname,
+  lastname,
+  dni,
+  email,
+  password,
+  confirmPassword,
+  phone,
+}: {
+  firstname: string
+  lastname: string
+  dni: string
+  email: string
+  password: string
+  confirmPassword: string
+  phone: string
+}): string | null => {
+  // Validar nombre
+  if (!firstname.trim()) return 'El nombre es obligatorio'
+  if (!/^[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+$/.test(firstname)) return 'El nombre no puede tener números ni símbolos'
+
+  // Validar apellido
+  if (!lastname.trim()) return 'El apellido es obligatorio'
+  if (!/^[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+$/.test(lastname)) return 'El apellido no puede tener números ni símbolos'
+
+  // Validar DNI
+  if (!dni.trim()) return 'El DNI es obligatorio'
+  if (!/^\d{7,8}$/.test(dni)) return 'El DNI debe ser un número de 7 u 8 cifras'
+
+  // Validar email
+  if (!email.trim()) return 'El correo electrónico es obligatorio'
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return 'El correo electrónico no es válido'
+
+  // Validar contraseña
+  if (!password) return 'La contraseña es obligatoria'
+  if (password.length < 6) return 'La contraseña debe tener al menos 6 caracteres'
+
+  // Confirmar contraseña
+  if (!confirmPassword) return 'Confirmar contraseña es obligatorio'
+  if (password !== confirmPassword) return 'Las contraseñas no coinciden'
+
+  // Validar teléfono
+  if (!phone.trim()) return 'El teléfono es obligatorio'
+  if (!/^\d{6,15}$/.test(phone)) return 'El teléfono debe contener solo números (6 a 15 cifras)'
+
+  return null // Sin errores
+}
+
 const Page = () => {
   const [step, setStep] = useState(1)
   const [firstname, setFirstname] = useState('')
@@ -19,22 +67,20 @@ const Page = () => {
 
   const handleRegister = () => {
     setError(null)
-    if (
-      !firstname ||
-      !lastname ||
-      !dni ||
-      !email ||
-      !password ||
-      !confirmPassword ||
-      !phone
-    ) {
-      setError('Todos los campos son obligatorios')
+    const validationError = validateFields({
+      firstname,
+      lastname,
+      dni,
+      email,
+      password,
+      confirmPassword,
+      phone,
+    })
+    if (validationError) {
+      setError(validationError)
       return
     }
-    if (password !== confirmPassword) {
-      setError('Las contraseñas no coinciden')
-      return
-    }
+
     mutate(
       {
         firstname,
@@ -45,10 +91,10 @@ const Page = () => {
         phone,
       },
       {
-        onSuccess: (data) =>{
+        onSuccess: (data) => {
           setStep(2)
           console.log(data)
-        } ,
+        },
         onError: (err: any) => setError(err.message || 'Error al registrar usuario'),
       }
     )
@@ -57,7 +103,7 @@ const Page = () => {
   return (
     <>
       {step === 1 && (
-        <div className='flex flex-col justify-center items-center gap-10 pb-8 pt-8'>
+        <div className='flex flex-col justify-center items-center gap-10 pb-8 pt-8 bg-black'>
           <p className="font-bold text-xl text-center">Crear cuenta</p>
           <div className='flex gap-10  max-md:w-[90%] max-sm:flex-col items-center'>
             <input
@@ -65,7 +111,9 @@ const Page = () => {
               name="firstname"
               placeholder="Nombre*"
               value={firstname}
-              onChange={e => setFirstname(e.target.value)}
+              onChange={(e) =>
+    setFirstname(e.target.value.replace(/[^A-Za-zÁÉÍÓÚáéíóúÑñ\s]/g, ''))
+  }
               className="w-[360px] h-[64px] bg-white rounded text-black pl-4 max-sm:w-[90%]"
             />
             <input
@@ -73,7 +121,9 @@ const Page = () => {
               name="lastname"
               placeholder="Apellido*"
               value={lastname}
-              onChange={e => setLastname(e.target.value)}
+              onChange={(e) =>
+    setLastname(e.target.value.replace(/[^A-Za-zÁÉÍÓÚáéíóúÑñ\s]/g, ''))
+  }
               className="w-[360px] h-[64px] bg-white rounded text-black pl-4 max-sm:w-[90%]"
             />
           </div>
@@ -83,7 +133,7 @@ const Page = () => {
               name="dni"
               placeholder="DNI*"
               value={dni}
-              onChange={e => setDni(e.target.value)}
+              onChange={(e) => setDni(e.target.value.replace(/\D/g, ''))} 
               className="w-[360px] h-[64px] bg-white rounded text-black pl-4 max-sm:w-[90%]"
             />
             <input
@@ -119,7 +169,7 @@ const Page = () => {
               name="phone"
               placeholder="Teléfono*"
               value={phone}
-              onChange={e => setPhone(e.target.value)}
+              onChange={(e) => setPhone(e.target.value.replace(/\D/g, ''))}
               className="w-[360px] h-[64px] bg-white rounded text-black pl-4 max-sm:w-[90%]"
             />
             <button

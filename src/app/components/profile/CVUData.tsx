@@ -17,6 +17,7 @@ const handleCopy = async (text:string) => {
 
   return (
     <div className='p-10 rounded-[10px] w-[90%] bg-[#201F22] flex text-black gap-10 flex-col px-7'>
+      
         <p className='text-white font-bold max-sm:text-[14px max-sm:font-light'>Copia tu cvu o alias para ingresar o transferir dinero desde otra cuenta</p>
         <div className='flex w-full justify-between'>
     <div>

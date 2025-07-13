@@ -7,6 +7,7 @@ const Data = () => {
     const { data, isLoading, error } = useUserData()
     const updateUser = useUpdateUserData()
      const [editField, setEditField] = useState<string | null>(null)
+     
     const [form, setForm] = useState({
     email: data?.email || '',
     firstname: data?.firstname || '',
