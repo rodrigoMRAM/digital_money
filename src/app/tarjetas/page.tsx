@@ -1,9 +1,13 @@
-import React from 'react'
+"use client"
+
+import React, { useState } from 'react'
 import Sidebar from '../components/inicio/Sidebar'
 import Data from '../components/cards/AddCard'
-import CVUData from '../components/cards/Activity'
+import Activity from '../components/cards/Activity'
 
 export default function page() {
+  const [cantidadTarjetas, setCantidadTarjetas] = useState(0)
+  console.log(cantidadTarjetas, ' cantidad de tarjetas')
   return (
     <div className='h-[100%] flex'>
         <div className='hidden sm:block'>
@@ -14,8 +18,8 @@ export default function page() {
         <img src="/arrow.svg" alt="" />
         <p className='text-black text-[20px] underline'>Tarjetas</p>
         </div>
-        <Data/>
-        <CVUData/>
+        <Data cantidadTarjetas={cantidadTarjetas}/>
+        <Activity cantidadTarjetas={setCantidadTarjetas}/>
         </div>
     </div>
   )

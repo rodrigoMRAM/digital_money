@@ -4,11 +4,17 @@ import 'react-credit-cards-2/dist/es/styles-compiled.css';
 import { useState } from 'react';
 import Sidebar from '@/app/components/inicio/Sidebar';
 import { useAddCard } from '@/hooks/useAddCard';
-
+import { useSearchParams } from 'next/navigation';
+import { useSelector } from 'react-redux'
+import { RootState } from '@/lib/store'
 
 
 const CardCredit = () => {
     const addCard = useAddCard()
+      const searchParams = useSearchParams() 
+          const cantidad = searchParams.get('cantidad') // viene como string
+          const cantidadTarjetas = useSelector((state: RootState) => state.tarjetas.cantidadTarjetas)
+    console.log(cantidadTarjetas, 'cantidad de tarjetas en el store')
     const [cardData, setCardData] = useState({
         number: '',
         name: "",
@@ -33,31 +39,41 @@ const CardCredit = () => {
         })
     }
 
-    const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
+   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    if (cantidadTarjetas >= 10) {
+        alert("No se pueden agregar más de 10 tarjetas");
+        return;
+    }
+
     if ([number, name, expiry, cvc].some(val => val.trim() === "")) {
-        alert("Todos los campos son obligatorios")
-        return
+        alert("Todos los campos son obligatorios");
+        return;
     }
+
     // Formatear expiry: "MMYY" -> "MM/YYYY"
-    let formattedExpiry = expiry
+    let formattedExpiry = expiry;
     if (/^\d{4}$/.test(expiry)) {
-        formattedExpiry = expiry.slice(0, 2) + '/20' + expiry.slice(2)
+        formattedExpiry = expiry.slice(0, 2) + '/20' + expiry.slice(2);
     }
+
     addCard.mutate({
         cod: Number(cvc),
         expiration_date: formattedExpiry,
         first_last_name: name,
         number_id: Number(number)
-    })
+    });
+
     setCardData({
         number: "",
         name: "",
         expiry: "",
         cvc: "",
         focus: ""
-    })
-}
+    });
+};
+
 console.log(cardData)
     return (
         <div className='h-[100%] flex max-sm:h-[900px]'>

@@ -3,6 +3,8 @@ import { configureStore, combineReducers } from '@reduxjs/toolkit'
 import authReducer from './slices/authSlice'
 import { persistStore, persistReducer, FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER } from 'redux-persist'
 import storage from 'redux-persist/lib/storage'
+import tarjetasReducer from './slices/tarjetasSlice'
+
 
 // Configuración de persistencia
 const persistConfig = {
@@ -14,6 +16,7 @@ const persistConfig = {
 // Combinación de reducers
 const rootReducer = combineReducers({
   auth: authReducer,
+   tarjetas: tarjetasReducer,
 })
 
 // Reducer persistido

@@ -1,5 +1,5 @@
 "use client"
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import Sidebar from '../components/inicio/Sidebar'
 import AvailableMoney from '../components/inicio/AvailableMoney'
 import Button from '../components/inicio/Button'
@@ -7,14 +7,14 @@ import Search from '../components/inicio/Search'
 import Activity from '../components/actividad/Activity'
 import Contenido from '../components/actividad/Contenido'
 import Filter from '../components/actividad/Filter'
-
+import { useSearchParams } from 'next/navigation'
 export default function page() {
   const [open , setOpen] = useState(false)
   const [selectedFilter, setSelectedFilter] = useState('Últimos 15 días')
   const [currentPage, setCurrentPage] = useState(1)
   const [selectedTransactionId, setSelectedTransactionId] = useState<number | null>(null)
   const [searchText, setSearchText] = useState('')
-
+  const searchParams = useSearchParams()
   const toggleOpen = () => setOpen(!open);
 
   // Cuando se selecciona una transacción, abre Contenido y guarda el id
@@ -22,7 +22,11 @@ export default function page() {
     setSelectedTransactionId(transactionId)
     setOpen(true)
   }
-
+  
+useEffect(() => {
+    const q = searchParams.get('q') || ''
+    setSearchText(q)
+  }, [searchParams])
   return (
     <div className='flex flex-1 w-full items-stretch'>
       <div className='hidden sm:flex'>
@@ -51,6 +55,7 @@ export default function page() {
                 open={open}
                 setOpen={setOpen}
                 selectedFilter={selectedFilter}
+                setSearchText={setSearchText}
                 setSelectedFilter={setSelectedFilter}
                 currentPage={currentPage}
                 setCurrentPage={setCurrentPage}

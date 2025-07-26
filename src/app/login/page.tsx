@@ -40,26 +40,32 @@ const Page = () => {
     setError(null)
     setStep(2)
   }
+const handleLogin = (event: React.FormEvent<HTMLFormElement>) => {
+  event.preventDefault()
+  setError(null)
 
-  const handleLogin = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault() 
-    setError(null)
+  mutate(
+    { email, password },
+    {
+      onSuccess: (data) => {
+        router.push('/inicio')
+      },
+      onError: (err: any) => {
+  const errorMessage = err.message ||'Error al iniciar sesión'
+  setError(errorMessage)
 
-    mutate(
-      { email, password },
-      {
-        onSuccess: (data) => {
-          // console.log(data)
-          // Guardar token si lo devuelve, ejemplo:
-          // localStorage.setItem('token', data.token)
-          router.push('/inicio') // o la ruta que corresponda
-        },
-        onError: (err: any) => {
-          setError(err.message || 'Error al iniciar sesión')
-        },
-      }
-    )
+  if (errorMessage === 'Usuario inexistente. Vuelve a intentarlo') {
+    setStep(1)
+    setPassword('')
+    setEmail('')
   }
+}
+
+    }
+  )
+}
+
+
 
   return (
 
@@ -84,12 +90,12 @@ const Page = () => {
             Continuar
           </button>
           <Link
-            href="/login/create"
+            href={"/login/create"}
             className="w-[360px] h-[64px] rounded-[10px] border border-black px-[20px] gap-[10px] bg-[#CECECE] flex justify-center items-center text-black font-bold outline-0"
           >
             Crear cuenta
           </Link>
-          {error && <p className="text-red-500">{error}</p>}
+          {error && <p className="text-red-500 text-center">{error}</p>}
         </form>
       )}
 
@@ -112,7 +118,7 @@ const Page = () => {
           >
             {isPending ? 'Ingresando...' : 'Continuar'}
           </button>
-          {error && <p className="text-red-500">{error}</p>}
+          {error && <p className="text-red-500 text-center">{error}</p>}
         </form>
       )}
     </div>

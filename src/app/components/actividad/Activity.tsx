@@ -12,7 +12,8 @@ interface props  {
   currentPage: number;
   setCurrentPage: (page: number) => void;
   onTransactionClick: (transactionId: number) => void;
-  searchText: string
+  searchText: string;
+  setSearchText: (text: string) => void;
 }
 
 const filtros = [

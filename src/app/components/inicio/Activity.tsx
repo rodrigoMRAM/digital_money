@@ -15,26 +15,27 @@ const Activity = () => {
         <p className='font-bold'>Tu actividad</p>
         <div className='w-full h-[1px] bg-[#3A393E]'></div>
 
-     {data?.map((transaction) => {
+     {data?.slice(0, 10).map((transaction) => {
   const fecha = new Date(transaction.dated)
   const diasSemana = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado']
   const diaSemana = diasSemana[fecha.getDay()]
   return (
-    <>
-    <div className='flex justify-between' key={transaction.id}>
-      <div className='flex items-center gap-3'>
-        <div className='w-8 h-8 rounded-full bg-[#C1FD35]'></div>
-        <p>{transaction.description}</p>
+    <React.Fragment key={transaction.id}>
+      <div className='flex justify-between'>
+        <div className='flex items-center gap-3'>
+          <div className='w-8 h-8 rounded-full bg-[#C1FD35]'></div>
+          <p>{transaction.description}</p>
+        </div>
+        <div className='flex flex-col items-end'>
+          <p>-$ {transaction.amount}</p>
+          <p className='opacity-40'>{diaSemana}</p>
+        </div>
       </div>
-      <div className='flex flex-col items-end'>
-        <p>-$ {transaction.amount}</p>
-        <p className='opacity-40'>{diaSemana}</p>
-      </div>
-    </div>
-    <div className='w-full h-[1px] bg-[#3A393E]'></div>
-    </>
+      <div className='w-full h-[1px] bg-[#3A393E]'></div>
+    </React.Fragment>
   )
 })}
+
        
         
         <div className='flex justify-between'>

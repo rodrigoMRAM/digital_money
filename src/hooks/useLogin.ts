@@ -47,11 +47,20 @@ const login = async (credentials: LoginInput): Promise<LoginResponse> => {
 
   if (!res.ok) {
     const error = await res.json()
-    throw new Error(error.message || 'Credenciales incorrectas')
+    let errorMessage = 'Credenciales incorrectas'
+
+    if (error.error === 'invalid credentials') {
+      errorMessage = 'Contraseña incorrecta. Vuelve a intentarlo'
+    } else if (error.error === 'user not found') {
+      errorMessage = 'Usuario inexistente. Vuelve a intentarlo'
+    }
+
+    throw new Error(errorMessage)
   }
 
   return res.json()
 }
+
 
 const fetchAccount = async (token: string): Promise<AccountResponse> => {
   const res = await fetch('https://digitalmoney.digitalhouse.com/api/account', {

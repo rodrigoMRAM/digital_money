@@ -1,9 +1,17 @@
 "use client"
 import { useDeleteCard } from '@/hooks/useDeleteCard';
 import { useListCard } from '@/hooks/useListCard'
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 
-const Activity = () => {
+
+interface props {
+  cantidadTarjetas: (value: number) => void
+}
+
+
+
+
+const Activity = ({cantidadTarjetas}:props) => {
 const { data, isLoading, error } = useListCard();
 const deleteCard = useDeleteCard()
  const [deletingId, setDeletingId] = useState<number | null>(null)
@@ -14,6 +22,11 @@ const deleteCard = useDeleteCard()
       onSettled: () => setDeletingId(null)
     })
   }
+
+  useEffect(() => {
+    cantidadTarjetas(data ? data.length : 0)
+  }, [data, cantidadTarjetas])
+  
 
   return (
     <div className='p-10 rounded-[10px] w-[90%] bg-white flex text-black gap-2 flex-col px-7'>
