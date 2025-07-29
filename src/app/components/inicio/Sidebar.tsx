@@ -17,6 +17,7 @@ const Sidebar = () => {
     { href: '/tarjetas', label: 'Tarjetas', id:'tarjetas-link' },
   ]
 
+  
   return (
     <div className="bg-[#C1FD35] w-[276px] h-full">
       <ul className="text-black font-normal pt-10 flex flex-col pl-10 gap-2">
