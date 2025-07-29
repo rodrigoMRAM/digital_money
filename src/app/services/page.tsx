@@ -5,10 +5,15 @@ import Data from '../components/cards/AddCard'
 import Recent from '../components/services/Recent'
 import Search from '../components/inicio/Search'
 
+
 export default function page() {
     const [searchText, setSearchText] = useState('')
+    const [pasos,  setPasos] = useState(0)
+    const handleSteps = () => {
+        setPasos(pasos + 1)
+    }
   return (
-    <div className='h-screen flex'>
+    <div className='h-[100%] flex'>
         <div className='hidden sm:block'>
         <Sidebar/>
         </div>
@@ -17,9 +22,9 @@ export default function page() {
         <img src="/arrow.svg" alt="" />
         <p className='text-black text-[20px] underline'>Pagar servicios</p>
         </div>
-                      <Search searchText={searchText} setSearchText={setSearchText} />
+                     {pasos > 0 ?null :<Search searchText={searchText} setSearchText={setSearchText} /> } 
 
-        <Recent/>
+        <Recent searchText={searchText} pasos={pasos} pasosFunction={handleSteps}/>
         </div>
     </div>
   )

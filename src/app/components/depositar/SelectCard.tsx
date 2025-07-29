@@ -5,13 +5,14 @@ import Link from 'next/link'
 import React, { useState } from 'react'
 
 const SelectCard = () => {
-        const [checkedCards, setCheckedCards] = useState<number[]>([])
+        const [checkedCardId, setCheckedCardId] = useState<number | null>(null)
+
 
       const [step , setStep]  = useState(0) 
       const [value, setValue] = useState(null)
       const { data, isLoading, error } = useListCard()
       const depositMutation = useDeposit()
-        const selectedCard = data?.find(card => card.id === checkedCards[0])
+const selectedCard = data?.find(card => card.id === checkedCardId)
 
       const increaseStep =()=>{
         setStep( step+ 1)
@@ -20,13 +21,10 @@ const SelectCard = () => {
         setValue(e.target.value)
     }
 
-     const handleCheckbox = (cardId: number) => {
-    setCheckedCards(prev =>
-      prev.includes(cardId)
-        ? prev.filter(id => id !== cardId)
-        : [...prev, cardId]
-    )
-  }
+   const handleCheckbox = (cardId: number) => {
+  setCheckedCardId(prev => (prev === cardId ? null : cardId))
+}
+
 
    const handleDeposit = () => {
     const amount = Number(value)
@@ -52,8 +50,8 @@ const SelectCard = () => {
         <p className='font-bold'>Tus tarjetas</p>
          {(!data || data.length === 0) && <p className="text-gray-500">No tienes tarjetas asociadas</p>}
               {data && data.map(card => (
-                <>
-                <div className='flex justify-between items-center' key={card.id}>
+                <div key={card.id}>
+                <div className='flex justify-between items-center' >
                   <div className='flex items-center gap-3'>
                     <div className='w-8 h-8 rounded-full bg-[#C1FD35]'></div>
                     <p>Terminada en {card.number_id.toString().slice(-4)}</p>
@@ -61,13 +59,14 @@ const SelectCard = () => {
                   <div className='flex flex-col items-end'>
                     <label className="flex items-center gap-3 cursor-pointer select-none">
                       <input
-                        type="checkbox"
-                        checked={checkedCards.includes(card.id)}
-                        onChange={() => handleCheckbox(card.id)}
-                        className="hidden"
-                      />
-                      <span className="w-6 h-6 rounded-full border-2 border-gray-600 flex items-center justify-center transition">
-                        {checkedCards.includes(card.id) && (
+  type="checkbox"
+  checked={checkedCardId === card.id}
+  onChange={() => handleCheckbox(card.id)}
+  id={`card-${card.id}`}
+  className="hidden"
+/>
+                      <span className="w-6 h-6 rounded-full border-2 border-gray-600 flex items-center justify-center transition" id='checkbox-span'>
+                        {checkedCardId === card.id &&  (
                           <span className="w-3 h-3 rounded-full bg-gray-600" />
                         )}
                       </span>
@@ -75,7 +74,7 @@ const SelectCard = () => {
                   </div>
                 </div>
                 <div className='w-full h-[1px] bg-[#3A393E] max-sm:bg-[#EEEAEA]'></div>
-                        </>
+                        </div>
               ))}
   
        
@@ -89,12 +88,12 @@ const SelectCard = () => {
             </Link>
         <p className='text-[#C1FD35] font-bold'>Nueva tarjeta</p>
         </div>
-        <button className='w-[233px] h-[64px] bg-[#C1FD35] rounded-[10px] font-bold cursor-pointer max-sm:hidden' onClick={increaseStep}>Continuar</button>
+        <button className='w-[233px] h-[64px] bg-[#C1FD35] rounded-[10px] font-bold cursor-pointer max-sm:hidden' onClick={increaseStep} id='continuar'>Continuar</button>
         </div>
     </div>
     <div className='w-[90%] flex justify-end sm:hidden'>
 
-            <button className='w-[233px] h-[64px] bg-[#C1FD35] rounded-[10px] font-bold cursor-pointer text-black' onClick={increaseStep}>Continuar</button>
+            <button className='w-[233px] h-[64px] bg-[#C1FD35] rounded-[10px] font-bold cursor-pointer text-black' onClick={increaseStep} id='continuar'>Continuar</button>
     </div>
 
     </>}
@@ -105,11 +104,11 @@ const SelectCard = () => {
         <p className='text-[24px] text-[#C1FD35] font-bold'>¿Cuánto querés ingresar a la cuenta?</p>
         <div className='w-full flex-col'>
             <div>
-        <input type="text" name="" onChange={handleChange} id="" placeholder='$0' className='h-[64px]  max-sm:full bg-white rounded-[10px]'/>
+        <input type="text" name="enter-money" onChange={handleChange} id="" placeholder='$0' className='h-[64px]  max-sm:full bg-white rounded-[10px]'/>
 
             </div>
             <div className='justify-self-end'>
-        <button className={`w-[250px] ${value ? 'bg-[#C1FD35]' : 'bg-[#CECECE]'} h-[64px] rounded-[10px] font-bold max-sm:hidden`} onClick={increaseStep}>Continuar</button>
+        <button className={`w-[250px] ${value ? 'bg-[#C1FD35]' : 'bg-[#CECECE]'} h-[64px] rounded-[10px] font-bold max-sm:hidden`} onClick={increaseStep} id='continuar2'>Continuar</button>
 
             </div>
 

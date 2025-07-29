@@ -3,11 +3,11 @@ import React, { useEffect, useState } from 'react'
 import Sidebar from '../components/inicio/Sidebar'
 import AvailableMoney from '../components/inicio/AvailableMoney'
 import Button from '../components/inicio/Button'
-import Search from '../components/inicio/Search'
 import Activity from '../components/actividad/Activity'
 import Contenido from '../components/actividad/Contenido'
 import Filter from '../components/actividad/Filter'
 import { useSearchParams } from 'next/navigation'
+import Search from '../components/inicio/Search'
 export default function page() {
   const [open , setOpen] = useState(false)
   const [selectedFilter, setSelectedFilter] = useState('Últimos 15 días')

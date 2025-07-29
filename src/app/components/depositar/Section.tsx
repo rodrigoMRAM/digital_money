@@ -6,13 +6,15 @@ const Section = () => {
     const cards = [{
         icon : "/icon-user.svg",
         text: "Transferencia bancaria",
-        link: '/depositar/cvu'
+        link: '/depositar/cvu',
+        id: 'transferencia-bancaria-link'
 
     },
     {
         icon : "/card.svg",
         text: "Seleccionar tarjeta",
-        link: '/depositar/card'
+        link: '/depositar/card',
+        id: 'select-card-link'
     }
  ]
 
@@ -21,7 +23,7 @@ const Section = () => {
     {cards.map((e) => (
 
     <div className='w-[90%] h-52 bg-[#201F22] rounded-[10px] flex items-center max-sm:h-[122px]' key={e.text}>
-            <Link href={e.link} className='w-full '>
+            <Link href={e.link} className='w-full ' id={e.id}>    
         <div className='flex justify-between w-full px-5 cursor-pointer'>
             <div className='flex items-center gap-5'>
 

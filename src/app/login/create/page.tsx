@@ -175,6 +175,7 @@ const Page = () => {
             <button
               onClick={handleRegister}
               disabled={isPending}
+              type='submit'
               className="w-[360px] h-[64px] rounded-[10px] border border-black px-[20px] gap-[10px] bg-[#C1FD35] flex justify-center items-center text-black font-bold outline-0 max-sm:w-[90%]"
             >
               {isPending ? 'Creando...' : 'Crear cuenta'}
@@ -193,7 +194,7 @@ const Page = () => {
           </div>
           <Link
             href='/login'
-            className="w-[360px] h-[64px] rounded-[10px] border border-black px-[20px] gap-[10px] bg-[#C1FD35] flex justify-center items-center text-black font-bold outline-0">
+            className="w-[360px] h-[64px] rounded-[10px] border border-black px-[20px] gap-[10px] bg-[#C1FD35] flex justify-center items-center text-black font-bold outline-0" id='success-link'>
             Continuar
           </Link>
         </div>

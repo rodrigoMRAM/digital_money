@@ -3,7 +3,7 @@ import { configureStore, combineReducers } from '@reduxjs/toolkit'
 import authReducer from './slices/authSlice'
 import { persistStore, persistReducer, FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER } from 'redux-persist'
 import storage from 'redux-persist/lib/storage'
-import tarjetasReducer from './slices/tarjetasSlice'
+import tarjetasReducer from './slices/tarjetaSlice'
 
 
 // Configuración de persistencia

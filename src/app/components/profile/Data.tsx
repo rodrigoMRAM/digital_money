@@ -47,131 +47,186 @@ const Data = () => {
 
       {/* Email */}
       <div className='flex justify-between items-center'>
-        <div className='flex w-2/5 justify-between max-sm:flex-col'>
+        <div className='flex w-3/5 justify-between max-sm:flex-col'>
           <p>Email</p>
           {editField === 'email' ? (
             <input
-              name="email"
-              value={form.email}
-              onChange={handleChange}
-              className="border px-2 h-10 rounded-[8px]"
+            name="email"
+            value={form.email}
+            onChange={handleChange}
+            className="border-[none] border-b-2 px-2 "
             />
           ) : (
+            <div className='w-[200px]'>
+
             <p className='opacity-50'>{data?.email}</p>
+            </div>
           )}
         </div>
         <div>
           {editField === 'email' ? (
-            <button onClick={handleSave} className="text-green-600 font-bold mr-2 cursor-pointer">Guardar</button>
+            <img
+            src="/check-profile.svg"
+            alt=""
+            className="cursor-pointer inline w-6"
+            onClick={handleSave}
+          /> 
           ) : null}
-          <img
+          {editField === 'email' ? <img
+            src="/cancel-profile.svg"
+            alt=""
+            className="cursor-pointer inline w-6"
+            onClick={() => setEditField('')}
+          /> : <img
             src="/editar.svg"
             alt=""
             className="cursor-pointer inline"
             onClick={() => setEditField('email')}
-          />
+          />}
+          
         </div>
       </div>
       <div className='border-1 border-gray-200'></div>
 
       {/* Nombre y apellido */}
       <div className='flex justify-between items-center'>
-        <div className='flex w-2/5 justify-between max-sm:flex-col'>
+        <div className='flex w-3/5  justify-between max-sm:flex-col'>
           <p>Nombre y apellido</p>
           {editField === 'name' ? (
-            <div className="flex gap-2">
+            <div className="flex gap-2 w-[200px]">
               <input
                 name="firstname"
                 value={form.firstname}
                 onChange={handleChange}
-                className="border px-2 h-10 rounded-[8px]"
+                className="border-[none] border-b-2 px-2 w-[100px]"
               />
               <input
                 name="lastname"
                 value={form.lastname}
                 onChange={handleChange}
-                className="border px-2 h-10 rounded-[8px]"
+                className="border-[none] border-b-2 px-2 w-[100px]"
               />
             </div>
           ) : (
+            <div className='w-[200px]'>
+
             <p className='opacity-50'>{data?.firstname + ' ' + data?.lastname}</p>
+            </div>
           )}
         </div>
         <div>
           {editField === 'name' ? (
-            <button onClick={handleSave} className="text-green-600 font-bold mr-2 cursor-pointer">Guardar</button>
+             <img
+            src="/check-profile.svg"
+            alt=""
+           id='aceptar'
+            className="cursor-pointer inline w-6"
+            onClick={handleSave}
+          /> 
           ) : null}
-          <img
+           {editField === 'name' ? <img
+            src="/cancel-profile.svg"
+            alt=""
+            className="cursor-pointer inline w-6"
+            onClick={() => setEditField('')}
+          /> : <img
             src="/editar.svg"
             alt=""
+            id='editar'
             className="cursor-pointer inline"
             onClick={() => setEditField('name')}
-          />
+          />}
         </div>
       </div>
       <div className='border-1 border-gray-200'></div>
 
       {/* CUIT */}
       <div className='flex justify-between items-center'>
-        <div className='flex w-2/5 justify-between max-sm:flex-col'>
+        <div className='flex w-3/5 justify-between max-sm:flex-col'>
           <p>CUIT</p>
           {editField === 'dni' ? (
             <input
               name="dni"
               value={form.dni}
               onChange={handleChange}
-              className="border px-2 h-10 rounded-[8px]"
+              className="border-[none] border-b-2 px-2 "
             />
           ) : (
+            <div className='w-[200px]'>
+
             <p className='opacity-50'>{data?.dni}</p>
+            </div>
           )}
         </div>
         <div>
           {editField === 'dni' ? (
-            <button onClick={handleSave} className="text-green-600 font-bold mr-2 cursor-pointer">Guardar</button>
+            <img
+            src="/check-profile.svg"
+            alt=""
+            className="cursor-pointer inline w-6"
+            onClick={handleSave}
+          /> 
           ) : null}
-          <img
+           {editField === 'dni' ? <img
+            src="/cancel-profile.svg"
+            alt=""
+            className="cursor-pointer inline w-6"
+            onClick={() => setEditField('')}
+          /> : <img
             src="/editar.svg"
             alt=""
             className="cursor-pointer inline"
             onClick={() => setEditField('dni')}
-          />
+          />}
         </div>
       </div>
       <div className='border-1 border-gray-200'></div>
 
       {/* Teléfono */}
       <div className='flex justify-between items-center'>
-        <div className='flex w-2/5 justify-between max-sm:flex-col'>
+        <div className='flex w-3/5 justify-between max-sm:flex-col'>
           <p>Teléfono</p>
           {editField === 'phone' ? (
             <input
               name="phone"
               value={form.phone}
               onChange={handleChange}
-              className="border px-2 h-10 rounded-[8px]"
+              className="border-[none] border-b-2 px-2 "
             />
           ) : (
-            <p className='opacity-50'>{data?.phone}</p>
+            <div className='w-[200px]'>
+              <p className='opacity-50'>{data?.phone}</p>
+
+            </div>
           )}
         </div>
         <div>
           {editField === 'phone' ? (
-            <button onClick={handleSave} className="text-green-600 font-bold mr-2 cursor-pointer">Guardar</button>
+            <img
+            src="/check-profile.svg"
+            alt=""
+            className="cursor-pointer inline w-6"
+            onClick={handleSave}
+          /> 
           ) : null}
-          <img
+           {editField === 'phone' ? <img
+            src="/cancel-profile.svg"
+            alt=""
+            className="cursor-pointer inline w-6"
+            onClick={() => setEditField('')}
+          /> : <img
             src="/editar.svg"
             alt=""
             className="cursor-pointer inline"
             onClick={() => setEditField('phone')}
-          />
+          />}
         </div>
       </div>
       <div className='border-1 border-gray-200'></div>
 
       {/* Contraseña */}
       <div className='flex justify-between items-center'>
-        <div className='flex w-2/5 justify-between max-sm:flex-col'>
+        <div className='flex w-3/5 justify-between max-sm:flex-col'>
           <p>Contraseña</p>
           {editField === 'password' ? (
             <input
@@ -179,22 +234,35 @@ const Data = () => {
               type="password"
               value={form.password}
               onChange={handleChange}
-              className="border px-2 h-10 rounded-[8px]"
+              className="border-[none] border-b-2 px-2 "
             />
           ) : (
-            <p className='flex self-start opacity-50'>******</p>
+            <div className='w-[200px]'>
+              <p className='flex self-start opacity-50'>******</p>
+
+            </div>
           )}
         </div>
         <div>
           {editField === 'password' ? (
-            <button onClick={handleSave} className="text-green-600 font-bold mr-2 cursor-pointer">Guardar</button>
+            <img
+            src="/check-profile.svg"
+            alt=""
+            className="cursor-pointer inline w-6"
+            onClick={handleSave}
+          /> 
           ) : null}
-          <img
+           {editField === 'password' ? <img
+            src="/cancel-profile.svg"
+            alt=""
+            className="cursor-pointer inline w-6"
+            onClick={() => setEditField('')}
+          /> : <img
             src="/editar.svg"
             alt=""
             className="cursor-pointer inline"
             onClick={() => setEditField('password')}
-          />
+          />}
         </div>
       </div>
       <div className='border-1 border-gray-200'></div>

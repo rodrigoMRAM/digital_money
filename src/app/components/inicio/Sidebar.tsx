@@ -10,11 +10,11 @@ const Sidebar = () => {
    const logout = useLogout() 
   const links = [
     { href: '/inicio', label: 'Inicio' },
-    { href: '/actividad', label: 'Actividad' },
-    { href: '/profile', label: 'Tu perfil' },
-    { href: '/depositar', label: 'Cargar dinero' },
+    { href: '/actividad', label: 'Actividad', id:'actividad-link' },
+    { href: '/profile', label: 'Tu perfil', id: 'profile-link' },
+    { href: '/depositar', label: 'Cargar dinero' , id: 'depositar-link' },
     { href: '/services', label: 'Pagar Servicios' },
-    { href: '/tarjetas', label: 'Tarjetas'},
+    { href: '/tarjetas', label: 'Tarjetas', id:'tarjetas-link' },
   ]
 
   return (
@@ -24,6 +24,7 @@ const Sidebar = () => {
           <li key={link.href}>
             <Link
               href={link.href}
+              id={link.id}
               className={`${
                 pathname === link.href ? 'font-bold' : 'font-normal'
               }`}
@@ -33,7 +34,7 @@ const Sidebar = () => {
           </li>
         ))}
         <li>
-          <button onClick={() => logout.mutate()} className="cursor-pointer opacity-50 ">
+          <button onClick={() => logout.mutate()} className="cursor-pointer opacity-50 " id="logout-button">
             Cerrar sesión
           </button>
         </li>

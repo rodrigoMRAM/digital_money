@@ -45,6 +45,7 @@ const deleteCard = useDeleteCard()
             <div className='flex flex-col items-end'>
               <button
                 className='font-bold text-black cursor-pointer'
+                id='delete-button'
                 onClick={() => handleDelete(card.id)}
                 disabled={deletingId === card.id}
               >
