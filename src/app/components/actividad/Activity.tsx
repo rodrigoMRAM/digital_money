@@ -93,8 +93,10 @@ const Activity = ({
   const filteredData = data
     ? filterByDate(data, selectedFilter)
         .filter(tx =>
-          tx.description.toLowerCase().includes(searchText.toLowerCase())
-        )
+  typeof tx.description === 'string' &&
+  tx.description.toLowerCase().includes(searchText.toLowerCase())
+)
+
         .sort((a, b) => new Date(b.dated).getTime() - new Date(a.dated).getTime())
     : []
   const itemsPerPage = 10
@@ -177,9 +179,10 @@ const Activity = ({
                   <div className='w-8 h-8 rounded-full bg-[#C1FD35]'></div>
                   <p
                     onClick={() => onTransactionClick(datos.id)} // <-- llama al handler con el id
+                    id='transaction-description'
                     className="cursor-pointer"
                   >
-                    {datos.description}
+                    { datos.description}
                   </p>
                 </div>
                 <div className='flex flex-col items-end'>

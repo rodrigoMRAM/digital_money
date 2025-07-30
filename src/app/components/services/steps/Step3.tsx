@@ -1,8 +1,38 @@
 "use client"
 import Link from 'next/link'
 import React from 'react'
+type TransactionResponse = {
+  id: number;
+  account_id: number;
+  type: string;
+  amount: number;
+  dated: string;
+};
 
-const Step3 = () => {
+
+
+type Step3Props = {
+  service: TransactionResponse | null;
+  cardNumber: number;
+  datos: any; // Puedes ajustar el tipo según lo que necesites
+};
+const Step3 = ({service, cardNumber, datos}:Step3Props) => {
+
+    console.log(service, 'service in step3')
+
+    const fechaOriginal = "2025-07-30T00:12:12.818Z";
+
+const fechaFormateada = new Date(fechaOriginal).toLocaleString('es-AR', {
+  day: '2-digit',
+  month: 'long',
+  year: 'numeric',
+  hour: '2-digit',
+  minute: '2-digit',
+  hour12: false,
+  timeZone: 'America/Argentina/Buenos_Aires'
+});
+
+const final = `${fechaFormateada} hs`;
   return (
     <>
         <div className='w-[90%] h-[150px] bg-[#C1FD35] flex flex-col justify-center gap-10'>
@@ -13,17 +43,17 @@ const Step3 = () => {
             </div>
             <div className='p-10 rounded-[10px] w-[90%] bg-black flex text-black gap-10 flex-col px-12'>
                 <div>
-            <p className='text-white'>17 de agosto 2022 a 16:34 hs.</p>
-            <p className='text-[#C1FD35] font-bold'>$300</p>
+            <p className='text-white'>{final}</p>
+            <p className='text-[#C1FD35] font-bold'>${service?.amount}</p>
                 </div>
            
             <div>
                 <p className='text-white'>Para</p>
-                <p className='text-[#C1FD35] font-bold text-[20px]'>Cablevisión</p>
+                <p className='text-[#C1FD35] font-bold text-[20px]'>{datos.name}</p>
             </div>
             <div className='text-white'>
                 <p>Tarjeta</p>
-                <p>Visa **********4067</p>
+                <p>Visa **********{cardNumber}</p>
             </div>
                 
             </div>

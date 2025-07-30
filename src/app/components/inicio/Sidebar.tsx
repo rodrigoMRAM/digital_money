@@ -13,7 +13,7 @@ const Sidebar = () => {
     { href: '/actividad', label: 'Actividad', id:'actividad-link' },
     { href: '/profile', label: 'Tu perfil', id: 'profile-link' },
     { href: '/depositar', label: 'Cargar dinero' , id: 'depositar-link' },
-    { href: '/services', label: 'Pagar Servicios' },
+    { href: '/services', label: 'Pagar Servicios', id:'services-link' },
     { href: '/tarjetas', label: 'Tarjetas', id:'tarjetas-link' },
   ]
 

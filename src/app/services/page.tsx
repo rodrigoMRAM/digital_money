@@ -9,6 +9,7 @@ import Search from '../components/inicio/Search'
 export default function page() {
     const [searchText, setSearchText] = useState('')
     const [pasos,  setPasos] = useState(0)
+    
     const handleSteps = () => {
         setPasos(pasos + 1)
     }

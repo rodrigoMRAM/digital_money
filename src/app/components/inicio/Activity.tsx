@@ -24,7 +24,7 @@ const Activity = () => {
       <div className='flex justify-between'>
         <div className='flex items-center gap-3'>
           <div className='w-8 h-8 rounded-full bg-[#C1FD35]'></div>
-          <p>{transaction.description}</p>
+          <p>{transaction.description ? transaction.description : transaction.type}</p>
         </div>
         <div className='flex flex-col items-end'>
           <p>-$ {transaction.amount}</p>

@@ -1,36 +1,92 @@
 import { useListCard } from '@/hooks/useListCard';
+import { useTransferMoney } from '@/hooks/useTransferMoney';
 import Link from 'next/link'
 import React, { useState } from 'react'
 
+type TransactionResponse = {
+  id: number;
+  account_id: number;
+  type: string;
+  amount: number;
+  dated: string; // o Date si querés parsearlo
+};
 
 type MyComponentProps = {
   increaseStep: () => void;
+
+  service: {
+    id: number;
+    name: string;
+    date: string;
+    invoice_value?: number;
+  };
+  cardNumber: (number: number) => void; 
+  guardarTransaccion: (resultado:TransactionResponse ) => void; 
 };
-const Step2 = ({increaseStep}:MyComponentProps) => {
+
+type PaymentData = {
+  amount: number;
+  destination: string;
+  dated: string;
+  cardNumber: string;
+}
+const Step2 = ({increaseStep,service, cardNumber,guardarTransaccion}:MyComponentProps) => {
+  console.log('first step', service)
     const [checked, setChecked] = useState(false);
           const [step , setStep]  = useState(0) 
-          const [value, setValue] = useState(null)
-                const { data, isLoading, error } = useListCard()
+  const [value, setValue] = useState(null)
+    const { data, isLoading, error } = useListCard()
         const [checkedCardId, setCheckedCardId] = useState<number | null>(null)
         const selectedCard = data?.find(card => card.id === checkedCardId)
-
+        const { mutate, isPending, isError, isSuccess, data:datos } = useTransferMoney();
+  console.log(datos, 'datos de la transferencia')
+      
         const handleChange = (e:any)=>{
             setValue(e.target.value)
         }
-    const handleCheckbox = (cardId: number) => {
+    const handleCheckbox = (cardId: number, tarjeta: number) => {
   setCheckedCardId(prev => (prev === cardId ? null : cardId))
+  const cardNumberConverted = tarjeta.toString().slice(-4); // Obtener los últimos 4 dígitos
+  cardNumber(Number(cardNumberConverted))
 }
+
+const handlePay = () => {
+  if (!checkedCardId || !service.invoice_value) {
+    alert("Selecciona una tarjeta antes de continuar.");
+    return;
+  }
+
+  mutate(
+    {
+      amount: service.invoice_value,
+      destination: service.name, // 🔁 Asegurate de pasar el CVU de destino correcto
+    },
+    {
+      onSuccess: (data) => {
+        console.log('Transferencia exitosa:', data);
+        guardarTransaccion(data); // Guardar la transacción
+        increaseStep(); // Avanzar al siguiente paso
+      },
+      onError: (err: any) => {
+        console.error('Error en transferencia:', err.message);
+        alert(`Error: ${err.message}`);
+      },
+    }
+  );
+};
+
+
   return (
     <div className='flex flex-col w-[90%]  gap-4 '>
     <div className=' bg-black rounded-[8px]  px-10 py-10 items-center flex flex-col justify-center'>
         <div className='w-full flex justify-between items-center pb-5'>
-            <p className='font-bold text-[#C1FD35] text-[24px]'>Cablevisión</p>
+            <p className='font-bold text-[#C1FD35] text-[24px]'>{service.name}</p>
             <p className='max-sm:text-[12px]'>Ver detalles del pago</p>
         </div>
         <div className='w-full bg-[#3A393E] h-[1px]'></div>
         <div className='w-full flex justify-between items-center pt-5'>
 <p className='text-[24px] font-bold text-white'>Total a pagar</p>
-        <p className='text-[24px] font-bold text-white'>$1.153,75</p>        </div>
+        <p className='text-[24px] font-bold text-white'>${service.invoice_value}</p>        </div>
     </div>
 
         <div className='p-10 rounded-[10px] w-[100%] bg-white flex text-black gap-2 flex-col px-7'>
@@ -48,8 +104,9 @@ const Step2 = ({increaseStep}:MyComponentProps) => {
                       <input
   type="checkbox"
   checked={checkedCardId === card.id}
-  onChange={() => handleCheckbox(card.id)}
+  onChange={() => handleCheckbox(card.id, card.number_id)}
   className="hidden"
+  
 />
                       <span className="w-6 h-6 rounded-full border-2 border-gray-600 flex items-center justify-center transition">
                         {checkedCardId === card.id &&  (
@@ -66,7 +123,13 @@ const Step2 = ({increaseStep}:MyComponentProps) => {
        
     </div>
     <div className='w-full flex justify-end'>
-        <button  className='rounded-[10px] text-black font-bold h-[64px] w-[233px] bg-[#C1FD35] shadow-md shadow-black/10 flex justify-center items-center' onClick={increaseStep}>Pagar</button>
+<button
+  className='rounded-[10px] text-black font-bold h-[64px] w-[233px] bg-[#C1FD35] shadow-md shadow-black/10 flex justify-center items-center'
+  onClick={handlePay}
+  disabled={isPending}
+>
+  {isPending ? 'Procesando...' : 'Pagar'}
+</button>
     </div>
     </div>
   )
