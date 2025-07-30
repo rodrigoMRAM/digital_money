@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { useSelector } from "react-redux";
 import type { RootState } from '@/lib/store'
+
 export type Transaction = {
   account_id: number
   amount: number
@@ -12,8 +13,8 @@ export type Transaction = {
   type: string
 }
 
-const fetchTransactions = async (token: string,userId: number): Promise<Transaction[]> => {
-    const res = await fetch(`https://digitalmoney.digitalhouse.com/api/accounts/${userId}/activity`, {
+const fetchTransactions = async (token: string, userId: number): Promise<Transaction[]> => {
+  const res = await fetch(`https://digitalmoney.digitalhouse.com/api/accounts/${userId}/activity`, {
     headers: {
       'Authorization': `${token}`,
     },
@@ -24,9 +25,11 @@ const fetchTransactions = async (token: string,userId: number): Promise<Transact
   }
   return res.json()
 }
+
 export function useTransactionList() {
   const token = useSelector((state: RootState) => state.auth.token)
   const userId = useSelector((state: RootState) => state.auth.account?.id)
+
   return useQuery({
     queryKey: ['account', token, userId],
     queryFn: () => {
@@ -34,5 +37,10 @@ export function useTransactionList() {
       return fetchTransactions(token, userId)
     },
     enabled: !!token && !!userId,
+    select: (data: Transaction[]) => {
+      return data
+        .slice()
+        .sort((a, b) => new Date(b.dated).getTime() - new Date(a.dated).getTime())
+    }
   })
 }

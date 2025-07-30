@@ -1,7 +1,11 @@
 import Link from 'next/link'
 import React from 'react'
 
-const Step2 = () => {
+type props ={
+  changeError: () => void
+}
+
+const Step2 = ({changeError}:props) => {
   return (
    <div className='flex w-full items-center h-screen flex-col gap-5 '>
      <div className=' bg-black rounded-[8px] w-[90%] px-10 py-10 items-center flex flex-col justify-center'>
@@ -15,7 +19,7 @@ const Step2 = () => {
          </div>
      </div>
      <div className='w-[90%] flex justify-end'>
-         <Link href={"/services"} className='rounded-[10px] text-black font-bold h-[64px] w-[233px] bg-[#C1FD35] shadow-md shadow-black/10 flex justify-center items-center'>Revisar dato</Link>
+         <Link href={"/services"} className='rounded-[10px] text-black font-bold h-[64px] w-[233px] bg-[#C1FD35] shadow-md shadow-black/10 flex justify-center items-center' onClick={changeError}>Revisar dato</Link>
      </div>
      </div>
   )

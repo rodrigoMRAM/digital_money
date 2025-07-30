@@ -3,28 +3,54 @@ import React, { useState } from 'react'
 import Step1 from './steps/Step1'
 import Step2 from './steps/Step2'
 import Step3 from './steps/Step3'
+import { useService } from '@/hooks/useServices'
 
 interface Props {
-    searchText: string
-    pasos: number
-    pasosFunction: () => void
+  searchText: string
+  pasos: number
+  pasosFunction: () => void
 }
 
-const Recent = ({ searchText, pasos,pasosFunction }: Props) => {
-//   const [step, setStep] = useState(0)
+type TransactionResponse = {
+  id: number;
+  account_id: number;
+  type: string;
+  amount: number;
+  dated: string; // o Date si querés parsearlo
+};
 
 
-  const servicios = [
-    { id: 1, nombre: 'Claro', logo: '/claro.svg' },
-    { id: 2, nombre: 'Cablevision', logo: '/cablevision.svg' },
-    { id: 3, nombre: 'Personal', logo: '/personal.svg' },
-    { id: 4, nombre: 'Claro', logo: '/claro.svg' },
-    { id: 5, nombre: 'Personal', logo: '/personal.svg' }
-  ]
+const Recent = ({ searchText, pasos, pasosFunction }: Props) => {
+  const [selectedId, setSelectedId] = useState<number | null>(null)
+  // Trae todos los servicios si no hay ID seleccionado
+  const [newData, setNewData] = useState<any>(null)
+  const { data, isLoading, error } = useService(selectedId ? { id: selectedId } : {})
+  const [cardNumber, setCardNumber] = useState(0)
+  const [transaction, setTransaction] = useState<TransactionResponse | null>(null);
+  console.log(cardNumber)
+  const guardarTransaccion = (resultado: TransactionResponse) => {
+  setTransaction(resultado);
+};
 
-  // Filtra servicios por coincidencia con el texto (insensible a mayúsculas)
+  const handleSelect = (id: number) => {
+    setSelectedId(id)
+    pasosFunction() // avanzar al siguiente paso
+  }
+
+  const addCardNumber = (number: number) => {
+    setCardNumber(number)
+  }
+  // Si está cargando y todavía no se seleccionó servicio
+  if (isLoading && pasos === 0)
+    return <p className="text-sm italic text-gray-500">Cargando servicios...</p>
+
+  if (error)
+    return <p className="text-sm italic text-red-500">Error al cargar servicios</p>
+
+  const servicios = Array.isArray(data) ? data : data ? [data] : []
+
   const serviciosFiltrados = servicios.filter(servicio =>
-    servicio.nombre.toLowerCase().includes(searchText.toLowerCase())
+    servicio?.name?.toLowerCase().includes(searchText.toLowerCase())
   )
 
   return (
@@ -36,20 +62,35 @@ const Recent = ({ searchText, pasos,pasosFunction }: Props) => {
 
           {serviciosFiltrados.length > 0 ? (
             serviciosFiltrados.map(servicio => (
-              <div key={servicio.id}>
-                <div className='flex items-center justify-between py-3'>
-                  <div className='flex items-center gap-5'>
-                    <img src={servicio.logo} alt={servicio.nombre} />
-                    <p>{servicio.nombre}</p>
+              servicio && (
+                <div key={servicio.id}>
+                  <div className='flex items-center justify-between py-3'>
+                    <div className='flex items-center gap-5'>
+                      {(() => {
+  const lowerName = servicio.name?.toLowerCase() || '';
+  const logos = [
+    'netflix', 'amazon', 'funimation', 'peacock', 'paramount',
+    'mubi', 'crunchyroll', 'discovery', 'hulu', 'apple',
+    'disney', 'hbo'
+  ];
+
+  const matchedLogo = logos.find(service => lowerName.includes(service));
+  const logoSrc = matchedLogo ? `/services/${matchedLogo}.svg` : '/service-default.svg';
+
+  return <img src={logoSrc} alt={servicio.name} className="w-8 h-8" />;
+})()}
+
+                      <p>{servicio.name}</p>
+                    </div>
+                    <div>
+                      <p className='font-bold cursor-pointer' onClick={() => handleSelect(servicio.id)} id='service-select'>
+                        Seleccionar
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <p className='font-bold cursor-pointer' onClick={pasosFunction}>
-                      Seleccionar
-                    </p>
-                  </div>
+                  <div className='w-full h-[1px] bg-black'></div>
                 </div>
-                <div className='w-full h-[1px] bg-black'></div>
-              </div>
+              )
             ))
           ) : (
             <p className='text-sm italic text-gray-500 mt-3'>No se encontraron coincidencias</p>
@@ -57,9 +98,20 @@ const Recent = ({ searchText, pasos,pasosFunction }: Props) => {
         </div>
       )}
 
-      {pasos === 1 && <Step1 increaseStep={pasosFunction} />}
-      {pasos === 2 && <Step2 increaseStep={pasosFunction} />}
-      {pasos === 3 && <Step3 />}
+     {pasos === 1 && selectedId && data && !Array.isArray(data) && (
+  <Step1 increaseStep={pasosFunction} service={data} setNewData={setNewData}  />
+)}
+
+
+      {pasos === 2 && selectedId && data && !Array.isArray(data) && (
+  <Step2 increaseStep={pasosFunction}  service={data} cardNumber={addCardNumber} guardarTransaccion={guardarTransaccion} />
+)}
+
+   {pasos === 3 && selectedId && data && !Array.isArray(data) && (
+  <Step3  service={transaction} cardNumber={cardNumber} datos={data} />
+)}
+
+      {/* {pasos === 3 && <Step3  />} */}
     </>
   )
 }
