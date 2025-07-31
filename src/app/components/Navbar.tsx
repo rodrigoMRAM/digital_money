@@ -12,7 +12,7 @@ const menuItems = [
   { label: "Cargar dinero", href: "/depositar" },
   { label: "Pagar Servicios", href: "/services" },
   { label: "Tarjetas", href: "/tarjetas" },
-  { label: "asdasda sesión", href: "/", className: "opacity-50", isLogout: true },
+  { label: "Cerrar sesión", href: "/", className: "opacity-50", isLogout: true },
 ]
 
 const Navbar = () => {

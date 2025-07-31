@@ -8,6 +8,8 @@ import Contenido from '../components/actividad/Contenido'
 import Filter from '../components/actividad/Filter'
 import { useSearchParams } from 'next/navigation'
 import Search from '../components/inicio/Search'
+import { useGoBack } from '../utils/useGoBack'
+
 export default function page() {
   const [open , setOpen] = useState(false)
   const [selectedFilter, setSelectedFilter] = useState('Últimos 15 días')
@@ -16,7 +18,7 @@ export default function page() {
   const [searchText, setSearchText] = useState('')
   const searchParams = useSearchParams()
   const toggleOpen = () => setOpen(!open);
-
+  const goBack = useGoBack('/inicio')
   // Cuando se selecciona una transacción, abre Contenido y guarda el id
   const handleTransactionClick = (transactionId: number) => {
     setSelectedTransactionId(transactionId)
@@ -43,7 +45,7 @@ useEffect(() => {
           <div className='w-[90%] max-sm:w-[90%] flex flex-col gap-5'>
             <div className='flex max-sm:w-[90%] pt-6 sm:hidden gap-2'>
         <img src="/arrow.svg" alt="" />
-        <p className='text-black text-[20px] underline'>Tu actividad</p>
+        <p className='text-black text-[20px] underline' onClick={goBack}>Tu actividad</p>
         </div>
             <div className='flex w-full gap-5 justify-center'>
               <Search searchText={searchText} setSearchText={setSearchText} />

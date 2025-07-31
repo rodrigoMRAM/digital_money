@@ -19,10 +19,10 @@ interface props  {
 const filtros = [
   'Hoy',
   'Ayer',
-  'Última semana',
-  'Últimos 15 días',
-  'Último mes',
-  'Último año'
+  'lastWeek',
+  'lastFifteenDays',
+  'lastMonth',
+  'lastYear'
 ]
 
 function filterByDate(transactions: Transaction[], filter: string){
@@ -37,22 +37,22 @@ function filterByDate(transactions: Transaction[], filter: string){
         ayer.setDate(now.getDate() - 1)
         return txDate.toDateString() === ayer.toDateString()
       }
-      case 'Última semana': {
+      case 'lastWeek': {
         const semana = new Date(now)
         semana.setDate(now.getDate() - 7)
         return txDate >= semana && txDate <= now
       }
-      case 'Últimos 15 días': {
+      case 'lastFifteenDays': {
         const quince = new Date(now)
         quince.setDate(now.getDate() - 15)
         return txDate >= quince && txDate <= now
       }
-      case 'Último mes': {
+      case 'lastMonth': {
         const mes = new Date(now)
         mes.setMonth(now.getMonth() - 1)
         return txDate >= mes && txDate <= now
       }
-      case 'Último año': {
+      case 'lastYear': {
         const year = new Date(now)
         year.setFullYear(now.getFullYear() - 1)
         return txDate >= year && txDate <= now
@@ -66,7 +66,7 @@ function filterByDate(transactions: Transaction[], filter: string){
 const Activity = ({
   toggleOpen,
   open,
-  setOpen, // <-- agrega aquí
+  setOpen, 
   selectedFilter,
   setSelectedFilter,
   currentPage,
@@ -75,8 +75,7 @@ const Activity = ({
   searchText
 }: props)=> {
 
-  // const [selectedFilter, setSelectedFilter] = useState('Últimos 15 días')
-  // const [pendingFilter, setPendingFilter] = useState(selectedFilter)
+
 
   const { data, isLoading, error } = useTransactionList();
   console.log(data)
@@ -86,10 +85,10 @@ const Activity = ({
   const handleApply = () => {
   
     setOpen(false)
-    setCurrentPage(1) // Reinicia a la primera página al aplicar filtro
+    setCurrentPage(1) 
   }
 
-  // Filtra por fecha y luego por texto de búsqueda
+
   const filteredData = data
     ? filterByDate(data, selectedFilter)
         .filter(tx =>
@@ -102,7 +101,7 @@ const Activity = ({
   const itemsPerPage = 10
   const totalPages = Math.ceil(filteredData.length / itemsPerPage)
   const paginatedData = filteredData.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage)
-      console.log(paginatedData)
+
   return (
     <>
       <div className='p-10 rounded-[10px] w-full bg-white flex text-black gap-2 flex-col px-7 h-[100%]'>
@@ -125,7 +124,7 @@ const Activity = ({
                   <div className="flex items-center gap-2">
                     <span
                       className='text-black opacity-50 cursor-pointer'
-                      onClick={() => setSelectedFilter('Hoy')}
+                      onClick={() => setSelectedFilter('Últimos 15 días')}
                     >
                       Borrar filtros
                     </span>

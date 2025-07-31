@@ -32,7 +32,7 @@ const Step1 = ({ increaseStep, service ,setNewData}: Step1Props) => {
   return (
     <>
     {showError ? <Error changeError={changeError} /> :<div className='flex w-full items-center h-screen flex-col gap-5'>
-      <div className='bg-[#201F22] rounded-[8px] w-[90%] px-10 py-10'>
+      <div className='bg-[#201F22] rounded-[8px] w-[90%]  px-10 py-10 max-sm:w-[100%]'>
         <p className='font-bold text-[#C1FD35] pb-5'>Número de cuenta sin el primer 2</p>
         <div className='flex flex-col gap-3'>
           <input
@@ -61,7 +61,7 @@ const Step1 = ({ increaseStep, service ,setNewData}: Step1Props) => {
         </div>
       </div>
 
-      <div className='flex justify-end w-[90%] sm:hidden'>
+      <div className='flex justify-end w-[90%] sm:hidden max-sm:w-[100%]'>
         <button
           className='w-[200px] h-[64px] rounded-[10px] bg-[#C1FD35] text-black flex justify-center font-bold items-center'
           onClick={handleContinue}

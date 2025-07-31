@@ -18,7 +18,7 @@ type Step3Props = {
 };
 const Step3 = ({service, cardNumber, datos}:Step3Props) => {
 
-    console.log(service, 'service in step3')
+    console.log(cardNumber, 'service in step3')
 
     const fechaOriginal = "2025-07-30T00:12:12.818Z";
 
@@ -35,13 +35,13 @@ const fechaFormateada = new Date(fechaOriginal).toLocaleString('es-AR', {
 const final = `${fechaFormateada} hs`;
   return (
     <>
-        <div className='w-[90%] h-[150px] bg-[#C1FD35] flex flex-col justify-center gap-10'>
+        <div className='w-[90%] h-[150px] bg-[#C1FD35] flex flex-col justify-center gap-10 max-sm:w-[100%]'>
             <div className='flex flex-col justify-center items-center gap-3'>
                 <img src="/Check-black.svg" alt="" />
                 <p className='text-[24px] text-black font-bold max-sm:text-[16px]'>Ya realizaste tu pago</p>
             </div>
             </div>
-            <div className='p-10 rounded-[10px] w-[90%] bg-black flex text-black gap-10 flex-col px-12'>
+            <div className='p-10 rounded-[10px] w-[90%] bg-black flex text-black gap-10 flex-col px-12 max-sm:w-[100%]'>
                 <div>
             <p className='text-white'>{final}</p>
             <p className='text-[#C1FD35] font-bold'>${service?.amount}</p>
@@ -53,11 +53,11 @@ const final = `${fechaFormateada} hs`;
             </div>
             <div className='text-white'>
                 <p>Tarjeta</p>
-                <p>Visa **********{cardNumber}</p>
+                <p>{Number.isNaN(cardNumber) ? 'Dinero en cuenta' : <>Visa **********{cardNumber}</>}</p>
             </div>
                 
             </div>
-            <div className='flex gap-5 w-[90%] justify-end max-sm:flex-col-reverse'>
+            <div className='flex gap-5 w-[90%] justify-end max-sm:flex-col-reverse max-sm:w-[100%]'>
             <Link href={'/inicio'} type="button" className='bg-[#CECECE] h-[64px] w-[200px] max-sm:w-full rounded-[10px] text-black shadow-md shadow-black/10 items-center justify-center flex font-bold' >Ir al inicio</Link>
             <Link href={'/'} type="button" className='bg-[#C1FD35] h-[64px] w-[200px] max-sm:w-full rounded-[10px] text-black shadow-md shadow-black/10 items-center justify-center flex font-bold'>Descargar comprobante</Link>
         </div>
