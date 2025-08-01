@@ -19,10 +19,10 @@ interface props  {
 const filtros = [
   'Hoy',
   'Ayer',
-  'lastWeek',
-  'lastFifteenDays',
-  'lastMonth',
-  'lastYear'
+  'Última semana',
+  'Últimos 15 días',
+  'Último mes',
+  'Último año'
 ]
 
 function filterByDate(transactions: Transaction[], filter: string){
@@ -80,7 +80,7 @@ const Activity = ({
   const { data, isLoading, error } = useTransactionList();
   const handleClose = ()=> setOpen(!open)
   const handleToggle = ()=> toggleOpen()
-
+  
   const handleApply = () => {
   
     setOpen(false)
@@ -88,19 +88,29 @@ const Activity = ({
   }
 
 
-  const filteredData = data
-    ? filterByDate(data, selectedFilter)
-        .filter(tx =>
-  typeof tx.description === 'string' &&
-  tx.description.toLowerCase().includes(searchText.toLowerCase())
-)
+const filteredData = data
+  ? filterByDate(data, selectedFilter).filter(tx => {
+      const field = 
+        typeof tx.description === 'string'
+          ? tx.description
+          : (typeof tx.type === 'string' ? tx.type : '');
+      return field.toLowerCase().includes(searchText.toLowerCase());
+    })
+  : [];
 
-        .sort((a, b) => new Date(b.dated).getTime() - new Date(a.dated).getTime())
-    : []
   const itemsPerPage = 10
   const totalPages = Math.ceil(filteredData.length / itemsPerPage)
   const paginatedData = filteredData.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage)
+    const pageWindowSize = 3;
 
+const getVisiblePages = (current: number, total: number) => {
+  if (total <= pageWindowSize) {
+    return Array.from({ length: total }, (_, i) => i + 1);
+  }
+  // intentamos centrar current en la ventana, pero sin salirse de [1, total]
+  let start = Math.max(1, Math.min(current - 1, total - pageWindowSize + 1));
+  return Array.from({ length: pageWindowSize }, (_, i) => start + i);
+};
   return (
     <>
       <div className='p-10 rounded-[10px] w-full bg-white flex text-black gap-2 flex-col px-7 h-[100%]'>
@@ -144,10 +154,10 @@ const Activity = ({
                     </div>
                   ))}
 
-                  <div className="flex justify-between items-center">
+                  {/* <div className="flex justify-between items-center">
                     <p className='text-black opacity-50'>Otro período</p>
                     <img src="/dropdown.svg" alt="" />
-                  </div>
+                  </div> */}
                 </div>
                 <div className='flex justify-center pt-3'>
                   <button
@@ -180,7 +190,8 @@ const Activity = ({
                     id='transaction-description'
                     className="cursor-pointer"
                   >
-                    { datos.description}
+                    {datos.description ? datos.description : datos.type}
+                   
                   </p>
                 </div>
                 <div className='flex flex-col items-end'>
@@ -196,32 +207,39 @@ const Activity = ({
         )}
         {/* Paginado */}
         {totalPages > 1 && (
-          <div className='flex justify-center gap-2 mt-4'>
-            <button
-              className='px-3 py-1 rounded bg-[#EEEAEA] text-black font-bold'
-              onClick={() => setCurrentPage(currentPage - 1)}
-              disabled={currentPage === 1}
-            >
-              Anterior
-            </button>
-            {Array.from({ length: totalPages }, (_, i) => (
-              <button
-                key={i + 1}
-                className={`px-3 py-1 rounded ${currentPage === i + 1 ? 'bg-[#C1FD35] text-black font-bold' : 'bg-[#EEEAEA] text-black'}`}
-                onClick={() => setCurrentPage(i + 1)}
-              >
-                {i + 1}
-              </button>
-            ))}
-            <button
-              className='px-3 py-1 rounded bg-[#EEEAEA] text-black font-bold'
-              onClick={() => setCurrentPage(currentPage + 1)}
-              disabled={currentPage === totalPages}
-            >
-              Siguiente
-            </button>
-          </div>
-        )}
+  <div className="flex justify-center gap-2 mt-4 ">
+    <button
+      className="px-3 py-1 rounded bg-[#EEEAEA] text-black font-bold"
+      onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
+      disabled={currentPage === 1}
+    >
+      Anterior
+    </button>
+
+    {getVisiblePages(currentPage, totalPages).map(p => (
+      <button
+        key={p}
+        className={`px-3 py-1 rounded ${
+          currentPage === p
+            ? "bg-[#C1FD35] text-black font-bold"
+            : "bg-[#EEEAEA] text-black"
+        }`}
+        onClick={() => setCurrentPage(p)}
+      >
+        {p}
+      </button>
+    ))}
+
+    <button
+      className="px-3 py-1 rounded bg-[#EEEAEA] text-black font-bold"
+      onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
+      disabled={currentPage === totalPages}
+    >
+      Siguiente
+    </button>
+  </div>
+)}
+
         <div className='w-full h-[1px] bg-[#3A393E] max-sm:bg-[#EEEAEA]'></div>
       </div>
     </>

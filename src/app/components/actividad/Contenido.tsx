@@ -46,7 +46,7 @@ const Contenido = ({toggleOpen, open, transactionId}: ContenidoProps) => {
 
           <div>
             <p>Destino</p>
-            <p className='text-[#C1FD35] text-[20px]'>{data.destination}</p>
+            <p className='text-[#C1FD35] text-[20px]'>{data.destination ? data.destination : 'Servicios'}</p>
           </div>
           <div>
             <p>Número de operación</p>
