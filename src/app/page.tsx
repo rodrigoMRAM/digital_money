@@ -5,11 +5,19 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import { useSelector } from "react-redux";
 import type { RootState } from '@/lib/store'
+import { useEffect } from "react";
+import { useRouter } from 'next/navigation'
 
 export default function Home() {
-  
+
   const token = useSelector((state: RootState) => state.auth.token)
   const info = useSelector((state: RootState) => state)
+  const router = useRouter();
+  useEffect(() => {
+    if (token) {
+      router.push("/inicio"); // o la ruta que corresponda a tu app logueada
+    }
+  }, [token, router]);
 
   return (
     <div className="flex flex-col h-screen justify-between">  
