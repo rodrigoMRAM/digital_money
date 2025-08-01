@@ -19,7 +19,6 @@ const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false)
   const pathname = usePathname()
   const user = useSelector((state: RootState) => state.auth.user)
-  console.log(user)
   const handleMenuToggle = () => setMenuOpen((prev) => !prev)
   const logout = useLogout()
   return (

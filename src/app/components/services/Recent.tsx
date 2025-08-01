@@ -27,7 +27,6 @@ const Recent = ({ searchText, pasos, pasosFunction }: Props) => {
   const { data, isLoading, error } = useService(selectedId ? { id: selectedId } : {})
   const [cardNumber, setCardNumber] = useState(0)
   const [transaction, setTransaction] = useState<TransactionResponse | null>(null);
-  console.log(cardNumber)
   const guardarTransaccion = (resultado: TransactionResponse) => {
   setTransaction(resultado);
 };

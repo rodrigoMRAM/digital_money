@@ -78,7 +78,6 @@ const Activity = ({
 
 
   const { data, isLoading, error } = useTransactionList();
-  console.log(data)
   const handleClose = ()=> setOpen(!open)
   const handleToggle = ()=> toggleOpen()
 

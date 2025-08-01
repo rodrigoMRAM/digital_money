@@ -30,7 +30,7 @@ useEffect(() => {
     setSearchText(q)
   }, [searchParams])
   return (
-    <div className='flex flex-1 w-full items-stretch'>
+    <div className='w-full h-[100%] flex'>
       <div className='hidden sm:flex'>
         <Sidebar/>
       </div>
@@ -51,7 +51,7 @@ useEffect(() => {
               <Search searchText={searchText} setSearchText={setSearchText} />
               <Filter selectedFilter={selectedFilter} setSelectedFilter={setSelectedFilter} />
             </div>
-            <div className='flex w-full items-center'>
+            <div className='flex w-full items-center max-h-[100%]'>
               <Activity
                 toggleOpen={toggleOpen}
                 open={open}

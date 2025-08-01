@@ -31,7 +31,6 @@ type PaymentData = {
   cardNumber: string;
 }
 const Step2 = ({ increaseStep, service, cardNumber, guardarTransaccion }: MyComponentProps) => {
-  console.log('first step', service)
   const [checked, setChecked] = useState(false);
   const [step, setStep] = useState(0)
   const [value, setValue] = useState(null)
@@ -64,7 +63,6 @@ const Step2 = ({ increaseStep, service, cardNumber, guardarTransaccion }: MyComp
       },
       {
         onSuccess: (data) => {
-          console.log('Transferencia exitosa:', data);
           guardarTransaccion(data); 
           increaseStep(); 
         },

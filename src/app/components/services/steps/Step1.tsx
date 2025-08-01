@@ -14,7 +14,6 @@ interface Step1Props {
 }
 
 const Step1 = ({ increaseStep, service ,setNewData}: Step1Props) => {
-  console.log(service)
   const [inputValue, setInputValue] = useState('')
   const [showError, setShowError] = useState(false)
 

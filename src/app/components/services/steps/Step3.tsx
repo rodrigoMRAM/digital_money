@@ -17,9 +17,6 @@ type Step3Props = {
   datos: any; // Puedes ajustar el tipo según lo que necesites
 };
 const Step3 = ({service, cardNumber, datos}:Step3Props) => {
-
-    console.log(cardNumber, 'service in step3')
-
     const fechaOriginal = "2025-07-30T00:12:12.818Z";
 
 const fechaFormateada = new Date(fechaOriginal).toLocaleString('es-AR', {

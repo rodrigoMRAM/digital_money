@@ -5,8 +5,6 @@ import { useAccount } from '@/hooks/userDataBank';
 
 const CVUData = () => {
   const { data: account } = useAccount();
-  console.log(account?.alias)
-
   const [copied, setCopied] = useState(false);
 
 const handleCopy = async (text:string) => {

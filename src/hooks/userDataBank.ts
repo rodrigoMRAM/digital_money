@@ -24,7 +24,6 @@ const fetchAccount = async (token: string): Promise<AccountResponse> => {
 export function useAccount() {
   const token = useSelector((state: RootState) => state.auth.token)
   const data2 = useSelector((state: RootState) => state.auth.account?.user_id)
-  console.log(data2)
   return useQuery({
     queryKey: ['account', token],
     queryFn: () => {

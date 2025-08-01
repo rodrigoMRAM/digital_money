@@ -9,7 +9,6 @@ const Navbar = () => {
   useEffect(() => {
     if (typeof window !== 'undefined') {
       const hostname = window.location.pathname
-      console.log(hostname, 'hostname')
       setShowLink(hostname.includes('create'))
     }
   }, [])

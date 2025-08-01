@@ -17,7 +17,6 @@ type AddCardResponse = {
 }
 
 const addCard = async (accountId: number, token: string, cardData: AddCardInput): Promise<AddCardResponse> => {
-console.log(cardData)
   const res = await fetch(`https://digitalmoney.digitalhouse.com/api/accounts/${accountId}/cards`, {
     method: 'POST',
     headers: {
@@ -36,7 +35,6 @@ console.log(cardData)
 export function useAddCard() {
   const token = useSelector((state: RootState) => state.auth.token)
   const accountId = useSelector((state: RootState) => state.auth.account?.id)
-    console.log(accountId)
   return useMutation({
     mutationFn: (cardData: AddCardInput) => {
       if (!token || !accountId) throw new Error('No token or accountId')

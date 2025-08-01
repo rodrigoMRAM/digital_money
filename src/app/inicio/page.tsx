@@ -10,11 +10,11 @@ export default function page() {
       const [searchText, setSearchText] = useState('')
   
   return (
-    <div className='h-[100%] flex'>
+    <div className='w-full h-[100%] flex'>
         <div className='hidden sm:block'>
         <Sidebar/>
         </div>
-        <div className='w-[80%]  max-sm:w-[100%] flex flex-col items-center sm:pt-10 pb-10 gap-4'>
+        <div className='w-[100%]  max-sm:w-[100%] flex flex-col items-center sm:pt-10 pb-10 gap-4'>
         <div className='flex max-sm:w-[90%] pt-6 sm:hidden gap-2'>
         <img src="/arrow.svg" alt="" />
         <p className='text-black text-[20px] underline'>Inicio</p>

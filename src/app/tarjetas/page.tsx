@@ -10,7 +10,7 @@ export default function page() {
   const [cantidadTarjetas, setCantidadTarjetas] = useState(0)
   const goBack = useGoBack('/inicio')
   return (
-    <div className='h-[100%] flex'>
+    <div className='w-full h-[100%] flex'>
         <div className='hidden sm:block'>
         <Sidebar/>
         </div>

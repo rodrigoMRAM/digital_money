@@ -2,28 +2,49 @@
 import { useDeposit } from '@/hooks/useDeposit';
 import { useListCard } from '@/hooks/useListCard';
 import Link from 'next/link'
-import React, { useState } from 'react'
+import React, { useState,useEffect } from 'react'
 
 const SelectCard = () => {
         const [checkedCardId, setCheckedCardId] = useState<number | null>(null)
 
 
       const [step , setStep]  = useState(0) 
-      const [value, setValue] = useState(null)
+      const [value, setValue] = useState<string>(''); // <- string, no null
       const { data, isLoading, error } = useListCard()
       const depositMutation = useDeposit()
+      const [textError, setTextError] = useState<string>('')
 const selectedCard = data?.find(card => card.id === checkedCardId)
+
+const handleCardStep = () => {
+  if (checkedCardId === null) {
+    setTextError('Seleccioná una tarjeta para continuar');
+    return;
+  }
+  increaseStep();
+  setTextError('')
+};
+
 
       const increaseStep =()=>{
         setStep( step+ 1)
       }
-    const handleChange = (e:any)=>{
-        setValue(e.target.value)
-    }
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  setValue(e.target.value);
+};
+
 
    const handleCheckbox = (cardId: number) => {
   setCheckedCardId(prev => (prev === cardId ? null : cardId))
 }
+const handleAmountStep = () => {
+  const amount = Number(value);
+  if (!value || isNaN(amount) || amount <= 0) {
+    setTextError('Ingresá un monto válido');
+    return;
+  }
+  increaseStep();
+  
+};
 
 
    const handleDeposit = () => {
@@ -79,7 +100,9 @@ const selectedCard = data?.find(card => card.id === checkedCardId)
   
        
     </div>
+    <p className='text-red-600'>{textError}</p>
         <div className='flex w-full justify-between'>
+          <div className='flex w-full justify-between'>
 
         <div className='flex items-center gap-5' >
             <Link href="/tarjetas/add">
@@ -88,12 +111,14 @@ const selectedCard = data?.find(card => card.id === checkedCardId)
             </Link>
         <p className='text-[#C1FD35] font-bold'>Nueva tarjeta</p>
         </div>
-        <button className='w-[233px] h-[64px] bg-[#C1FD35] rounded-[10px] font-bold cursor-pointer max-sm:hidden' onClick={increaseStep} id='continuar'>Continuar</button>
+        <button className='w-[233px] h-[64px] bg-[#C1FD35] rounded-[10px] font-bold cursor-pointer max-sm:hidden' onClick={handleCardStep} id='continuar'>Continuar</button>
+          </div>
         </div>
+        
     </div>
     <div className='w-[90%] flex justify-end sm:hidden'>
 
-            <button className='w-[233px] h-[64px] bg-[#C1FD35] rounded-[10px] font-bold cursor-pointer text-black' onClick={increaseStep} id='continuar'>Continuar</button>
+            <button className='w-[233px] h-[64px] bg-[#C1FD35] rounded-[10px] font-bold cursor-pointer text-black' onClick={handleCardStep} id='continuar'>Continuar</button>
     </div>
 
     </>}
@@ -104,11 +129,12 @@ const selectedCard = data?.find(card => card.id === checkedCardId)
         <p className='text-[24px] text-[#C1FD35] font-bold'>¿Cuánto querés ingresar a la cuenta?</p>
         <div className='w-full flex-col'>
             <div>
-        <input type="text" name="enter-money" onChange={handleChange} id="" placeholder='$0' className='h-[64px]  max-sm:full bg-white rounded-[10px]'/>
+        <input type="number" name="enter-money"  value={value} onChange={handleChange} id="" placeholder='$0' inputMode="numeric" className='h-[64px]  max-sm:full bg-white rounded-[10px]'/>
 
             </div>
+            <p className='text-red-600'>{textError}</p>
             <div className='justify-self-end'>
-        <button className={`w-[250px] ${value ? 'bg-[#C1FD35]' : 'bg-[#CECECE]'} h-[64px] rounded-[10px] font-bold max-sm:hidden`} onClick={increaseStep} id='continuar2'>Continuar</button>
+        <button className={`w-[250px] ${value ? 'bg-[#C1FD35]' : 'bg-[#CECECE]'} h-[64px] rounded-[10px] font-bold max-sm:hidden`} onClick={handleAmountStep} id='continuar2'>Continuar</button>
 
             </div>
 

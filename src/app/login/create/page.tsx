@@ -93,7 +93,6 @@ const Page = () => {
       {
         onSuccess: (data) => {
           setStep(2)
-          console.log(data)
         },
         onError: (err: any) => setError(err.message || 'Error al registrar usuario'),
       }

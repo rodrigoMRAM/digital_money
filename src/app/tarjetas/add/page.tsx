@@ -12,9 +12,9 @@ import { RootState } from '@/lib/store'
 const CardCredit = () => {
     const addCard = useAddCard()
       const searchParams = useSearchParams() 
-          const cantidad = searchParams.get('cantidad') // viene como string
+          const cantidad = searchParams.get('cantidad') 
           const cantidadTarjetas = useSelector((state: RootState) => state.tarjetas.cantidadTarjetas)
-    console.log(cantidadTarjetas, 'cantidad de tarjetas en el store')
+
     const [cardData, setCardData] = useState({
         number: '',
         name: "",
@@ -74,7 +74,6 @@ const CardCredit = () => {
     });
 };
 
-console.log(cardData)
     return (
         <div className='h-[100%] flex max-sm:h-[900px]'>
             <div className='hidden sm:flex '>
