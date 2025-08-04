@@ -45,6 +45,9 @@ export interface ButtonProps {
   text: string;
   url: string;
 }
+export interface ButtonProp {
+  text: string;
+}
 
 export interface SearchProps {
   searchText: string
