@@ -1,10 +1,7 @@
 'use client'
 import React from 'react'
+import { SearchProps } from '@/app/interfaces/interfaces'
 
-interface SearchProps {
-  searchText: string
-  setSearchText: (text: string) => void
-}
 
 const SearchServices: React.FC<SearchProps> = ({ searchText, setSearchText }) => {
   return (

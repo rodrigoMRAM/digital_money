@@ -2,18 +2,8 @@
 import { useDeleteCard } from '@/hooks/useDeleteCard';
 import { useListCard } from '@/hooks/useListCard'
 import React, { useEffect, useState, useCallback } from 'react'
+import { Props, ConfirmModalProps } from '@/app/interfaces/interfaces';
 
-interface Props {
-  cantidadTarjetas: (value: number) => void
-}
-
-interface ConfirmModalProps {
-  visible: boolean
-  onConfirm: () => void
-  onCancel: () => void
-  loading?: boolean
-  message?: string
-}
 
 const ConfirmModal: React.FC<ConfirmModalProps> = ({
   visible,

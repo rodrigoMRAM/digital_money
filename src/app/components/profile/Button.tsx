@@ -1,9 +1,7 @@
 import Link from 'next/link';
 import React from 'react'
+import { ButtonProps } from '@/app/interfaces/interfaces';
 
-interface ButtonProps {
-  text: string;
-}
 
 const Button = ({text}:ButtonProps) => {
   return (

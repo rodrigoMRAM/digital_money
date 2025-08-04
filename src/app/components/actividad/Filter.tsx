@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-
+import { FilterProps } from '@/app/interfaces/interfaces'
 const filtros = [
   'Hoy',
   'Ayer',
@@ -9,10 +9,7 @@ const filtros = [
   'Último año'
 ]
 
-interface FilterProps {
-  selectedFilter: string
-  setSelectedFilter: (filter: string) => void
-}
+
 
 const Filter: React.FC<FilterProps> = ({ selectedFilter, setSelectedFilter }) => {
   const [open, setOpen] = useState(false)

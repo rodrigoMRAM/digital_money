@@ -1,17 +1,8 @@
 'use client'
 import React, { useState } from 'react'
 import Error from './Error' // asegurate de que la ruta coincida
+import { Step1Props } from '@/app/interfaces/interfaces'
 
-interface Step1Props {
-  increaseStep: () => void
-  service: {
-    id: number
-    name: string
-    date: string
-    invoice_value?: number
-  }
-  setNewData: (data: any) => void // función para actualizar los datos
-}
 
 const Step1 = ({ increaseStep, service ,setNewData}: Step1Props) => {
   const [inputValue, setInputValue] = useState('')

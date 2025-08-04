@@ -2,19 +2,7 @@
 import { useTransactionList } from '@/hooks/useTransactionList';
 import React, { useState } from 'react'
 import type { Transaction } from '@/hooks/useTransactionList'
-
-interface props  {
-  toggleOpen : () => void;
-  open : boolean;
-  setOpen: (open: boolean) => void; // <-- agrega esta línea
-  selectedFilter: string;
-  setSelectedFilter: (filter: string) => void;
-  currentPage: number;
-  setCurrentPage: (page: number) => void;
-  onTransactionClick: (transactionId: number) => void;
-  searchText: string;
-  setSearchText: (text: string) => void;
-}
+import { componentProp } from '@/app/interfaces/interfaces';
 
 const filtros = [
   'Hoy',
@@ -73,7 +61,7 @@ const Activity = ({
   setCurrentPage,
   onTransactionClick,
   searchText
-}: props)=> {
+}: componentProp)=> {
 
 
 

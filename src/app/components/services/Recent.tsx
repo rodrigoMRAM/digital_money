@@ -4,23 +4,11 @@ import Step1 from './steps/Step1'
 import Step2 from './steps/Step2'
 import Step3 from './steps/Step3'
 import { useService } from '@/hooks/useServices'
-
-interface Props {
-  searchText: string
-  pasos: number
-  pasosFunction: () => void
-}
-
-type TransactionResponse = {
-  id: number;
-  account_id: number;
-  type: string;
-  amount: number;
-  dated: string; // o Date si querés parsearlo
-};
+import { searchProp, TransactionResponse } from '@/app/interfaces/interfaces'
 
 
-const Recent = ({ searchText, pasos, pasosFunction }: Props) => {
+
+const Recent = ({ searchText, pasos, pasosFunction }: searchProp) => {
   const [selectedId, setSelectedId] = useState<number | null>(null)
   // Trae todos los servicios si no hay ID seleccionado
   const [newData, setNewData] = useState<any>(null)

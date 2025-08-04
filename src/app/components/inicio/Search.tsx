@@ -1,11 +1,8 @@
 'use client'
 import React from 'react'
 import { useRouter } from 'next/navigation'
+import { SearchProps } from '@/app/interfaces/interfaces'
 
-interface SearchProps {
-  searchText: string
-  setSearchText: (text: string) => void
-}
 
 const Search: React.FC<SearchProps> = ({ searchText, setSearchText }) => {
   const router = useRouter()

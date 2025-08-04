@@ -1,12 +1,8 @@
 import Link from 'next/link';
 import React from 'react'
 import { useTransactionDetail } from '@/hooks/useTransactionDetail'
+import { ContenidoProps } from '@/app/interfaces/interfaces';
 
-interface ContenidoProps {
-  toggleOpen: () => void;
-  open: boolean;
-  transactionId: number;
-}
 
 const Contenido = ({toggleOpen, open, transactionId}: ContenidoProps) => {
   const { data, isLoading, error } = useTransactionDetail(transactionId)
