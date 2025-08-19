@@ -51,12 +51,12 @@ const Contenido = ({toggleOpen, open, transactionId}: ContenidoProps) => {
         </div>
       </div>
       <div className='flex gap-5 self-end max-sm:hidden'>
-          <Link href={'/inicio'} type="button" className='bg-[#CECECE] h-[64px] w-[200px] rounded-[10px] text-black shadow-md shadow-black/10 items-center justify-center flex font-bold' >Ir al inicio</Link>
+          <Link href={'/dashboard/inicio'} type="button" className='bg-[#CECECE] h-[64px] w-[200px] rounded-[10px] text-black shadow-md shadow-black/10 items-center justify-center flex font-bold' >Ir al inicio</Link>
           <Link href={'/'} type="button" className='bg-[#C1FD35] h-[64px] w-[200px] rounded-[10px] text-black shadow-md shadow-black/10 items-center justify-center flex font-bold'>Descargar comprobante</Link>
       </div>
       <div className='flex w-full gap-5 flex-col sm:hidden'>
           <Link href={'/'} type="button" className='bg-[#C1FD35] h-[64px]  rounded-[10px] text-black shadow-md shadow-black/10 items-center justify-center flex font-bold'>Descargar comprobante</Link>
-          <Link href={'/inicio'} type="button" className='bg-[#CECECE] h-[64px] rounded-[10px] text-black shadow-md shadow-black/10 items-center justify-center flex font-bold' >Ir al inicio</Link>
+          <Link href={'/dashboard/inicio'} type="button" className='bg-[#CECECE] h-[64px] rounded-[10px] text-black shadow-md shadow-black/10 items-center justify-center flex font-bold' >Ir al inicio</Link>
       </div>
     </div>
   )

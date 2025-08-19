@@ -98,7 +98,7 @@ export function useLogin() {
         const account = await fetchAccount(data.token)
         const userFull = await fetchUserFull(account.user_id, data.token)
         dispatch(loginAction({ ...data, account, user: userFull }))
-        router.push('/inicio')
+        router.push('/dashboard/inicio')
       } catch (err) {
         dispatch(loginAction({ ...data }))
       }

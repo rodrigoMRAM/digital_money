@@ -15,7 +15,7 @@ export default function Home() {
   const router = useRouter();
   useEffect(() => {
     if (token) {
-      router.push("/inicio"); // o la ruta que corresponda a tu app logueada
+      router.push("/dashboard/inicio"); // o la ruta que corresponda a tu app logueada
     }
   }, [token, router]);
 

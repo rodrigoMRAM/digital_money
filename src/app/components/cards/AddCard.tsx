@@ -13,7 +13,7 @@ const CVUData = ({cantidadTarjetas}:props) => {
 
     const handleClick = () => {
     dispatch(setCantidadTarjetas(cantidadTarjetas)) // o lo que corresponda
-    router.push('/tarjetas/add')
+    router.push('/dashboard/tarjetas/add')
   }
   return (
     <div className='p-10 rounded-[10px] w-[90%] bg-[#201F22] flex text-black gap-10 flex-col px-7'>

@@ -1,12 +1,12 @@
 "use client"
 import React from 'react'
-import Sidebar from '../components/inicio/Sidebar'
-import Section from '../components/depositar/Section'
-import SelectCard from '../components/depositar/SelectCard'
-import { useGoBack } from '../utils/useGoBack'
+import Sidebar from '../../../components/inicio/Sidebar'
+import Section from '../../../components/depositar/Section'
+import SelectCard from '../../../components/depositar/SelectCard'
+import { useGoBack } from '@/app/utils/useGoBack'
 
 export default function page() {
-  const goBack = useGoBack('/inicio')
+  const goBack = useGoBack('/dashboard/inicio')
   return (
     <div className='w-full h-[100%] flex'>
         <div className='hidden sm:block'>
@@ -17,8 +17,7 @@ export default function page() {
         <img src="/arrow.svg" alt="" />
         <p className='text-black text-[20px] underline' onClick={goBack}>Cargar dinero</p>
         </div>
-        <Section/>
-        {/* <SelectCard/> */}
+        <SelectCard/>
         </div>
 
     </div>

@@ -15,7 +15,7 @@ const PaymentError = () => {
          </div>
      </div>
      <div className='w-[90%] flex justify-end'>
-         <Link href={"/services"} className='rounded-[10px] text-black font-bold h-[64px] w-[233px] bg-[#C1FD35] shadow-md shadow-black/10 flex justify-center items-center'>Volver a intentarlo</Link>
+         <Link href={"/dashboard/services"} className='rounded-[10px] text-black font-bold h-[64px] w-[233px] bg-[#C1FD35] shadow-md shadow-black/10 flex justify-center items-center'>Volver a intentarlo</Link>
      </div>
      </div>
   )

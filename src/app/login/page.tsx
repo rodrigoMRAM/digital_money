@@ -45,7 +45,7 @@ const handleLogin = (event: React.FormEvent<HTMLFormElement>) => {
     { email, password },
     {
       onSuccess: (data) => {
-        router.push('/inicio')
+        router.push('/dashboard/inicio')
       },
       onError: (err: any) => {
   const errorMessage = err.message ||'Error al iniciar sesión'

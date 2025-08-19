@@ -55,7 +55,7 @@ const final = `${fechaFormateada} hs`;
                 
             </div>
             <div className='flex gap-5 w-[90%] justify-end max-sm:flex-col-reverse max-sm:w-[100%]'>
-            <Link href={'/inicio'} type="button" className='bg-[#CECECE] h-[64px] w-[200px] max-sm:w-full rounded-[10px] text-black shadow-md shadow-black/10 items-center justify-center flex font-bold' >Ir al inicio</Link>
+            <Link href={'/dashboard/inicio'} type="button" className='bg-[#CECECE] h-[64px] w-[200px] max-sm:w-full rounded-[10px] text-black shadow-md shadow-black/10 items-center justify-center flex font-bold' >Ir al inicio</Link>
             <Link href={'/'} type="button" className='bg-[#C1FD35] h-[64px] w-[200px] max-sm:w-full rounded-[10px] text-black shadow-md shadow-black/10 items-center justify-center flex font-bold'>Descargar comprobante</Link>
         </div>
             </>

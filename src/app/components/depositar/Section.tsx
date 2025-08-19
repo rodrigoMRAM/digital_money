@@ -6,14 +6,14 @@ const Section = () => {
     const cards = [{
         icon : "/icon-user.svg",
         text: "Transferencia bancaria",
-        link: '/depositar/cvu',
+        link: '/dashboard/depositar/cvu',
         id: 'transferencia-bancaria-link'
 
     },
     {
         icon : "/card.svg",
         text: "Seleccionar tarjeta",
-        link: '/depositar/card',
+        link: '/dashboard/depositar/card',
         id: 'select-card-link'
     }
  ]

@@ -39,10 +39,10 @@ const Activity = () => {
        
         
         <div className='flex justify-between'>
-          <Link href='/actividad'>
+          <Link href='/dashboard/actividad'>
         <p className='font-bold'>Ver toda tu actividad</p>
         </Link>
-        <Link href='/actividad'>
+        <Link href='/dashboard/actividad'>
         
         <img src="/flecha.svg" alt="" />
         </Link>

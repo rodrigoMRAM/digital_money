@@ -105,7 +105,7 @@ const handleAmountStep = () => {
           <div className='flex w-full justify-between'>
 
         <div className='flex items-center gap-5' >
-            <Link href="/tarjetas/add">
+            <Link href="/dashboard/tarjetas/add">
         <img src='/plusButton.svg' alt=""  width={'34px'}/>
 
             </Link>
@@ -216,7 +216,7 @@ const handleAmountStep = () => {
                 
             </div>
             <div className='flex gap-5 w-[90%] justify-end max-sm:flex-col-reverse'>
-            <Link href={'/inicio'} type="button" className='bg-[#CECECE] h-[64px] w-[200px] max-sm:w-full rounded-[10px] text-black shadow-md shadow-black/10 items-center justify-center flex font-bold' >Ir al inicio</Link>
+            <Link href={'/dashboard/inicio'} type="button" className='bg-[#CECECE] h-[64px] w-[200px] max-sm:w-full rounded-[10px] text-black shadow-md shadow-black/10 items-center justify-center flex font-bold' >Ir al inicio</Link>
             <Link href={'/'} type="button" className='bg-[#C1FD35] h-[64px] w-[200px] max-sm:w-full rounded-[10px] text-black shadow-md shadow-black/10 items-center justify-center flex font-bold'>Descargar comprobante</Link>
         </div>
             </>}

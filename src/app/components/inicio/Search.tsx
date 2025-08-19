@@ -10,7 +10,7 @@ const Search: React.FC<SearchProps> = ({ searchText, setSearchText }) => {
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter') {
       e.preventDefault()
-      router.push(`/actividad?q=${encodeURIComponent(searchText)}`)
+      router.push(`/dashboard/actividad?q=${encodeURIComponent(searchText)}`)
     }
   }
 

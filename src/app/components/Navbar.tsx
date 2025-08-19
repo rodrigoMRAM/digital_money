@@ -6,12 +6,12 @@ import { useSelector } from 'react-redux'
 import type { RootState } from '@/lib/store'
 import { useLogout } from '@/hooks/useLogout'
 const menuItems = [
-  { label: "Inicio", href: "/inicio" },
-  { label: "Actividad", href: "/actividad" },
-  { label: "Tu perfil", href: "/profile" },
-  { label: "Cargar dinero", href: "/depositar" },
-  { label: "Pagar Servicios", href: "/services" },
-  { label: "Tarjetas", href: "/tarjetas" },
+  { label: "Inicio", href: "/dashboard/inicio" },
+  { label: "Actividad", href: "/dashboard/actividad" },
+  { label: "Tu perfil", href: "/dashboard/profile" },
+  { label: "Cargar dinero", href: "/dashboard/depositar" },
+  { label: "Pagar Servicios", href: "/dashboard/services" },
+  { label: "Tarjetas", href: "/dashboard/tarjetas" },
   { label: "Cerrar sesión", href: "/", className: "opacity-50", isLogout: true },
 ]
 
@@ -44,7 +44,7 @@ const Navbar = () => {
   </div>
 )}
 
-        {user?.firstname ?<> <div className='gap-2 md:flex items-center hidden'><div className='w-[43px] h-[43px] bg-[#C1FD35] rounded-[12px] flex justify-center items-center'><p className='text-black font-bold text-[20px] '>{user.firstname.charAt(0).toUpperCase()+user.lastname.charAt(0).toUpperCase()}</p></div><p className='font-bold text-[16px] capitalize'>Hola, <Link href='/inicio'>{user.firstname + ' ' +user.lastname}</Link></p></div></> :<div className='gap-2 md:flex items-center hidden'>
+        {user?.firstname ?<> <div className='gap-2 md:flex items-center hidden'><div className='w-[43px] h-[43px] bg-[#C1FD35] rounded-[12px] flex justify-center items-center'><p className='text-black font-bold text-[20px] '>{user.firstname.charAt(0).toUpperCase()+user.lastname.charAt(0).toUpperCase()}</p></div><p className='font-bold text-[16px] capitalize'>Hola, <Link href='/dashboard/inicio'>{user.firstname + ' ' +user.lastname}</Link></p></div></> :<div className='gap-2 md:flex items-center hidden'>
           <Link href={'/login'} className='flex justify-center items-center w-[99px] h-[40px] border border-[#C1FD35] rounded font-bold text-[#C1FD35]'>Ingresar</Link>
           <Link href={'/login/create'} className='flex justify-center items-center w-[131px] h-[40px] border bg-[#C1FD35] text-black font-bold'>Crear cuenta</Link>
         </div>}

@@ -1,14 +1,14 @@
 "use client"
 
 import React, { useState } from 'react'
-import Sidebar from '../components/inicio/Sidebar'
-import Data from '../components/cards/AddCard'
-import Activity from '../components/cards/Activity'
-import { useGoBack } from '../utils/useGoBack'
+import Sidebar from '../../components/inicio/Sidebar'
+import Data from '../../components/cards/AddCard'
+import Activity from '../../components/cards/Activity'
+import { useGoBack } from '../../utils/useGoBack'
 
 export default function page() {
   const [cantidadTarjetas, setCantidadTarjetas] = useState(0)
-  const goBack = useGoBack('/inicio')
+  const goBack = useGoBack('/dashboard/inicio')
   return (
     <div className='w-full h-[100%] flex'>
         <div className='hidden sm:block'>

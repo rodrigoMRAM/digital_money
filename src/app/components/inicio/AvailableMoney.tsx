@@ -10,8 +10,8 @@ const AvailableMoney = () => {
     <div className='w-[90%] bg-black h-60 rounded-[8px]'>
         <div className='flex justify-end gap-4 pt-8 pr-10'>
 
-        <Link href="/tarjetas" className='underline'>Ver tarjetas</Link>
-        <Link href="/depositar/cvu" className='underline'>Ver CVU</Link>
+        <Link href="/dashboard/tarjetas" className='underline'>Ver tarjetas</Link>
+        <Link href="/dashboard/depositar/cvu" className='underline'>Ver CVU</Link>
         </div>
         <div className='flex flex-col  w-fit pl-8 gap-2'>
             <p className='font-bold'>Dinero disponible</p>

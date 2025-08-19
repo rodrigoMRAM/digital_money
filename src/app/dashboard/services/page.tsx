@@ -1,16 +1,16 @@
 "use client"
 import React, { useState } from 'react'
-import Sidebar from '../components/inicio/Sidebar'
-import Data from '../components/cards/AddCard'
-import Recent from '../components/services/Recent'
-import Search from '../components/inicio/Search'
-import { useGoBack } from '../utils/useGoBack'
+import Sidebar from '../../components/inicio/Sidebar'
+import Data from '../../components/cards/AddCard'
+import Recent from '../../components/services/Recent'
+import Search from '../../components/inicio/Search'
+import { useGoBack } from '../../utils/useGoBack'
 
 
 export default function page() {
     const [searchText, setSearchText] = useState('')
     const [pasos,  setPasos] = useState(0)
-    const goBack = useGoBack('/inicio')
+    const goBack = useGoBack('/dashboard/inicio')
     const handleSteps = () => {
         setPasos(pasos + 1)
     }

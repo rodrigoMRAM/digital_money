@@ -9,12 +9,12 @@ const Sidebar = () => {
   const pathname = usePathname()
    const logout = useLogout() 
   const links = [
-    { href: '/inicio', label: 'Inicio' },
-    { href: '/actividad', label: 'Actividad', id:'actividad-link' },
-    { href: '/profile', label: 'Tu perfil', id: 'profile-link' },
-    { href: '/depositar', label: 'Cargar dinero' , id: 'depositar-link' },
-    { href: '/services', label: 'Pagar Servicios', id:'services-link' },
-    { href: '/tarjetas', label: 'Tarjetas', id:'tarjetas-link' },
+    { href: '/dashboard/inicio', label: 'Inicio' },
+    { href: '/dashboard/actividad', label: 'Actividad', id:'actividad-link' },
+    { href: '/dashboard/profile', label: 'Tu perfil', id: 'profile-link' },
+    { href: '/dashboard/depositar', label: 'Cargar dinero' , id: 'depositar-link' },
+    { href: '/dashboard/services', label: 'Pagar Servicios', id:'services-link' },
+    { href: '/dashboard/tarjetas', label: 'Tarjetas', id:'tarjetas-link' },
   ]
 
   
