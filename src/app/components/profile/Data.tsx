@@ -4,7 +4,7 @@ import { useUpdateUserData } from '@/hooks/useUserDataUpdate'
 import React, { useState ,useEffect}  from 'react'
 
 const Data = () => {
-    const { data, isLoading, error } = useUserData()
+    const { data} = useUserData()
     const updateUser = useUpdateUserData()
      const [editField, setEditField] = useState<string | null>(null)
      
@@ -14,7 +14,7 @@ const Data = () => {
     lastname: data?.lastname || '',
     dni: data?.dni || '',
     phone: data?.phone || '',
-    password: '', // nunca mostrar la real, solo para actualizar
+    password: '',
   })
 
   useEffect(() => {
@@ -37,7 +37,7 @@ const Data = () => {
   const handleSave = () => {
   updateUser.mutate({
     ...form,
-    dni: Number(form.dni), // <-- conversión aquí
+    dni: Number(form.dni), 
   })
   setEditField(null)
 }

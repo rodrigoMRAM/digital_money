@@ -1,6 +1,6 @@
 "use client"
 import { useTransactionList } from '@/hooks/useTransactionList';
-import React, { useState } from 'react'
+import React from 'react'
 import type { Transaction } from '@/hooks/useTransactionList'
 import { componentProp } from '@/app/interfaces/interfaces';
 
@@ -141,11 +141,6 @@ const getVisiblePages = (current: number, total: number) => {
                       />
                     </div>
                   ))}
-
-                  {/* <div className="flex justify-between items-center">
-                    <p className='text-black opacity-50'>Otro período</p>
-                    <img src="/dropdown.svg" alt="" />
-                  </div> */}
                 </div>
                 <div className='flex justify-center pt-3'>
                   <button
@@ -174,7 +169,7 @@ const getVisiblePages = (current: number, total: number) => {
                 <div className='flex items-center gap-3'>
                   <div className='w-8 h-8 rounded-full bg-[#C1FD35]'></div>
                   <p
-                    onClick={() => onTransactionClick(datos.id)} // <-- llama al handler con el id
+                    onClick={() => onTransactionClick(datos.id)}
                     id='transaction-description'
                     className="cursor-pointer"
                   >

@@ -7,14 +7,18 @@ import { useAddCard } from '@/hooks/useAddCard';
 import { useSearchParams } from 'next/navigation';
 import { useSelector } from 'react-redux'
 import { RootState } from '@/lib/store'
+import ModalConfirm from '@/app/components/cards/ModalConfirm';
 
 
 const CardCredit = () => {
     const addCard = useAddCard()
-      const searchParams = useSearchParams() 
-          const cantidad = searchParams.get('cantidad') 
-          const cantidadTarjetas = useSelector((state: RootState) => state.tarjetas.cantidadTarjetas)
-
+    const searchParams = useSearchParams()
+    const cantidad = searchParams.get('cantidad')
+    const cantidadTarjetas = useSelector((state: RootState) => state.tarjetas.cantidadTarjetas)
+    const [close, setClose] = useState(false)
+    const onClose = () => {
+        setClose(false)
+    }
     const [cardData, setCardData] = useState({
         number: '',
         name: "",
@@ -22,7 +26,6 @@ const CardCredit = () => {
         cvc: "",
         focus: ""
     })
-
 
     const { number, name, expiry, cvc } = cardData
 
@@ -39,40 +42,44 @@ const CardCredit = () => {
         })
     }
 
-   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
+    const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
 
-    if (cantidadTarjetas >= 10) {
-        alert("No se pueden agregar más de 10 tarjetas");
-        return;
-    }
+        if (cantidadTarjetas >= 10) {
+            alert("No se pueden agregar más de 10 tarjetas");
+            return;
+        }
 
-    if ([number, name, expiry, cvc].some(val => val.trim() === "")) {
-        alert("Todos los campos son obligatorios");
-        return;
-    }
+        if ([number, name, expiry, cvc].some(val => val.trim() === "")) {
+            alert("Todos los campos son obligatorios");
+            return;
+        }
 
-    // Formatear expiry: "MMYY" -> "MM/YYYY"
-    let formattedExpiry = expiry;
-    if (/^\d{4}$/.test(expiry)) {
-        formattedExpiry = expiry.slice(0, 2) + '/20' + expiry.slice(2);
-    }
+        // Formatear expiry: "MMYY" -> "MM/YYYY"
+        let formattedExpiry = expiry;
+        if (/^\d{4}$/.test(expiry)) {
+            formattedExpiry = expiry.slice(0, 2) + '/20' + expiry.slice(2);
+        }
 
-    addCard.mutate({
-        cod: Number(cvc),
-        expiration_date: formattedExpiry,
-        first_last_name: name,
-        number_id: Number(number)
-    });
+        addCard.mutate({
+            cod: Number(cvc),
+            expiration_date: formattedExpiry,
+            first_last_name: name,
+            number_id: Number(number)
+        }, {
+            onSuccess: () => {
+                setClose(true);
+            },
+        });
 
-    setCardData({
-        number: "",
-        name: "",
-        expiry: "",
-        cvc: "",
-        focus: ""
-    });
-};
+        setCardData({
+            number: "",
+            name: "",
+            expiry: "",
+            cvc: "",
+            focus: ""
+        });
+    };
 
     return (
         <div className='h-[100%] flex max-sm:h-[900px]'>
@@ -80,8 +87,8 @@ const CardCredit = () => {
                 <Sidebar />
             </div>
             <div className='w-[90%] my-5 max-sm:w-[90%] flex flex-col items-center pt-10 pb-10 gap-4 mx-10 bg-white rounded-[10px]'>
-                
-            <div className='flex flex-col w-full'>
+
+                <div className='flex flex-col w-full'>
 
                     <div>
                         <Cards
@@ -90,7 +97,7 @@ const CardCredit = () => {
                             expiry={expiry}
                             cvc={cvc}
                             focused={cardData.focus as any}
-                            />
+                        />
                     </div>
                     <form className='text-black w-full flex flex-col items-center gap-5 mt-5 max-sm:px-5' onSubmit={handleSubmit}>
                         <div className='flex gap-10 w-[70%] max-sm:w-[100%] max-sm:flex-col h-[100%]'>
@@ -112,13 +119,13 @@ const CardCredit = () => {
                                     {addCard.isPending ? "Agregando..." : "Continuar"}
                                 </button>
                                 {addCard.isError && <p className="text-red-500">Error: {(addCard.error as any)?.message}</p>}
-                                {addCard.isSuccess && <p className="text-green-600">¡Tarjeta agregada!</p>}
                             </div>
                         </div>
                     </form>
                 </div>
-                            </div>
-           
+            </div>
+
+            {close && <ModalConfirm onClose={onClose} />}
         </div>
     )
 }

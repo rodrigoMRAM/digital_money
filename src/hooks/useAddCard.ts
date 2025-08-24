@@ -1,6 +1,7 @@
 import { useMutation } from '@tanstack/react-query'
 import { useSelector } from 'react-redux'
 import type { RootState } from '@/lib/store'
+import { useToken } from '@/app/utils/useToken'
 
 type AddCardInput = {
   cod: number
@@ -10,7 +11,6 @@ type AddCardInput = {
 }
 
 type AddCardResponse = {
-  // Ajusta según la respuesta real del endpoint
   success?: boolean
   message?: string
   [key: string]: any
@@ -33,7 +33,7 @@ const addCard = async (accountId: number, token: string, cardData: AddCardInput)
 }
 
 export function useAddCard() {
-  const token = useSelector((state: RootState) => state.auth.token)
+  const token = useToken();
   const accountId = useSelector((state: RootState) => state.auth.account?.id)
   return useMutation({
     mutationFn: (cardData: AddCardInput) => {

@@ -10,7 +10,6 @@ import { searchProp, TransactionResponse } from '@/app/interfaces/interfaces'
 
 const Recent = ({ searchText, pasos, pasosFunction }: searchProp) => {
   const [selectedId, setSelectedId] = useState<number | null>(null)
-  // Trae todos los servicios si no hay ID seleccionado
   const [newData, setNewData] = useState<any>(null)
   const { data, isLoading, error } = useService(selectedId ? { id: selectedId } : {})
   const [cardNumber, setCardNumber] = useState(0)
@@ -27,7 +26,7 @@ const Recent = ({ searchText, pasos, pasosFunction }: searchProp) => {
   const addCardNumber = (number: number) => {
     setCardNumber(number)
   }
-  // Si está cargando y todavía no se seleccionó servicio
+
   if (isLoading && pasos === 0)
     return <p className="text-sm italic text-gray-500">Cargando servicios...</p>
 
@@ -98,7 +97,6 @@ const Recent = ({ searchText, pasos, pasosFunction }: searchProp) => {
   <Step3  service={transaction} cardNumber={cardNumber} datos={data} />
 )}
 
-      {/* {pasos === 3 && <Step3  />} */}
     </>
   )
 }

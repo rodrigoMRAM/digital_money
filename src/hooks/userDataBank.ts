@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { useSelector } from "react-redux";
 import type { RootState } from '@/lib/store'
+import { useToken } from '@/app/utils/useToken';
 type AccountResponse = {
   id: number
   user_id: number
@@ -22,7 +23,7 @@ const fetchAccount = async (token: string): Promise<AccountResponse> => {
   return res.json()
 }
 export function useAccount() {
-  const token = useSelector((state: RootState) => state.auth.token)
+  const token = useToken();
   const data2 = useSelector((state: RootState) => state.auth.account?.user_id)
   return useQuery({
     queryKey: ['account', token],
@@ -30,6 +31,6 @@ export function useAccount() {
       if (!token) throw new Error('No token')
       return fetchAccount(token)
     },
-    enabled: !!token, // solo corre si hay token
+    enabled: !!token, 
   })
 }

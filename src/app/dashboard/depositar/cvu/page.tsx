@@ -1,7 +1,6 @@
 "use client"
 import React from 'react'
 import Sidebar from '../../../components/inicio/Sidebar'
-import Section from '../../../components/depositar/Section'
 import CVUData from '@/app/components/profile/CVUData'
 import { useGoBack } from '@/app/utils/useGoBack'
 

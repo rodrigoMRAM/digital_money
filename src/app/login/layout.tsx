@@ -1,4 +1,3 @@
-// app/login/layout.tsx
 "use client"
 import React from 'react'
 import Navbar from '../components/login/Navbar'

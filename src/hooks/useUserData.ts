@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { useSelector } from 'react-redux'
 import type { RootState } from '@/lib/store'
+import { useToken } from '@/app/utils/useToken'
 
 type UserData = {
   dni: number
@@ -25,7 +26,7 @@ const fetchUserData = async (id: number, token: string): Promise<UserData> => {
 }
 
 export function useUserData() {
-  const token = useSelector((state: RootState) => state.auth.token)
+  const token = useToken()
   const userId = useSelector((state: RootState) => state.auth.user?.id)
 
   return useQuery({

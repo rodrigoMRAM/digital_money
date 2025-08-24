@@ -2,15 +2,15 @@
 import { useDeposit } from '@/hooks/useDeposit';
 import { useListCard } from '@/hooks/useListCard';
 import Link from 'next/link'
-import React, { useState,useEffect } from 'react'
+import React, { useState } from 'react'
 
 const SelectCard = () => {
         const [checkedCardId, setCheckedCardId] = useState<number | null>(null)
 
 
       const [step , setStep]  = useState(0) 
-      const [value, setValue] = useState<string>(''); // <- string, no null
-      const { data, isLoading, error } = useListCard()
+      const [value, setValue] = useState<string>('');
+      const { data } = useListCard()
       const depositMutation = useDeposit()
       const [textError, setTextError] = useState<string>('')
 const selectedCard = data?.find(card => card.id === checkedCardId)
@@ -56,8 +56,7 @@ const handleAmountStep = () => {
     depositMutation.mutate({
       amount,
       dated: new Date().toISOString(),
-      origin: 'Tarjeta', // o el valor que corresponda
-      // destination se autocompleta con el cvu del account
+      origin: 'Tarjeta',
     })
     increaseStep()
   }

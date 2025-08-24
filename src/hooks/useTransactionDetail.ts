@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { useSelector } from 'react-redux'
 import type { RootState } from '@/lib/store'
+import { useToken } from '@/app/utils/useToken'
 
 export type TransactionDetail = {
   id: number
@@ -11,7 +12,6 @@ export type TransactionDetail = {
   destination: string
   amount: number
   dated: string
-  // Agrega otros campos si la API devuelve más
 }
 
 const fetchTransactionDetail = async (accountId: number, transactionId: number, token: string): Promise<TransactionDetail> => {
@@ -29,7 +29,7 @@ const fetchTransactionDetail = async (accountId: number, transactionId: number, 
 }
 
 export function useTransactionDetail(transactionId: number) {
-  const token = useSelector((state: RootState) => state.auth.token)
+  const token = useToken();
   const accountId = useSelector((state: RootState) => state.auth.account?.id)
 
   return useQuery({

@@ -1,6 +1,5 @@
-import React, { useEffect , useState} from 'react'
-import Logo from '../../assets/logo.svg'
-import Link from 'next/link'
+import React, { useEffect , useState} from 'react';
+import Link from 'next/link';
 
 const Navbar = () => {
 

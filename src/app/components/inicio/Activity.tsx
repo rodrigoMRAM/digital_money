@@ -4,11 +4,7 @@ import Link from 'next/link'
 import React from 'react'
 
 const Activity = () => {
-  const { data, isLoading, error } = useTransactionList()
-
-//   const fecha = new Date(data?.dated);
-// const diasSemana = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
-// const diaSemana = diasSemana[fecha.getDay()];
+  const { data } = useTransactionList()
   
   return (
     <div className='p-10 rounded-[10px] bg-white flex text-black gap-2 flex-col px-7'>

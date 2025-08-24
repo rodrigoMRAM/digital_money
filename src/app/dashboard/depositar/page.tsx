@@ -2,7 +2,6 @@
 import React from 'react'
 import Sidebar from '../../components/inicio/Sidebar'
 import Section from '../../components/depositar/Section'
-import SelectCard from '../../components/depositar/SelectCard'
 import { useGoBack } from '../../utils/useGoBack'
 
 export default function page() {
@@ -18,7 +17,6 @@ export default function page() {
         <p className='text-black text-[20px] underline' onClick={goBack}>Cargar dinero</p>
         </div>
         <Section/>
-        {/* <SelectCard/> */}
         </div>
 
     </div>

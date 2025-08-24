@@ -1,4 +1,3 @@
-// lib/slices/tarjetasSlice.ts
 import { createSlice, PayloadAction } from '@reduxjs/toolkit'
 
 interface TarjetasState {

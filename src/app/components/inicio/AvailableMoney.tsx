@@ -5,7 +5,7 @@ import React from 'react'
 
 const AvailableMoney = () => {
 
-    const { data, isLoading, error } = useAccount()
+    const { data} = useAccount()
   return (
     <div className='w-[90%] bg-black h-60 rounded-[8px]'>
         <div className='flex justify-end gap-4 pt-8 pr-10'>

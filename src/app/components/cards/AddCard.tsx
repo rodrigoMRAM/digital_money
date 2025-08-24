@@ -12,7 +12,7 @@ const CVUData = ({cantidadTarjetas}:props) => {
   const router = useRouter()
 
     const handleClick = () => {
-    dispatch(setCantidadTarjetas(cantidadTarjetas)) // o lo que corresponda
+    dispatch(setCantidadTarjetas(cantidadTarjetas)) 
     router.push('/dashboard/tarjetas/add')
   }
   return (

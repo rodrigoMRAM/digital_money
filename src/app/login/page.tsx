@@ -1,18 +1,12 @@
 'use client'
 
 import React, { useEffect, useRef, useState } from 'react'
-import Navbar from '../components/login/Navbar'
-import Footer from '../components/Footer'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useLogin } from '@/hooks/useLogin'
-import { useSelector } from 'react-redux'
-import type { RootState } from '@/lib/store'
 
 const Page = () => {
   const [step, setStep] = useState(1)
-  const user = useSelector((state: RootState) => state.auth.user)
-  const token = useSelector((state: RootState) => state.auth.token)
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState<string | null>(null)
@@ -61,8 +55,6 @@ const handleLogin = (event: React.FormEvent<HTMLFormElement>) => {
     }
   )
 }
-
-
 
   return (
 

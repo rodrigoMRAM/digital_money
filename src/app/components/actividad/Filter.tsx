@@ -52,10 +52,6 @@ const Filter: React.FC<FilterProps> = ({ selectedFilter, setSelectedFilter }) =>
                 />
               </div>
             ))}
-            {/* <div className="flex justify-between items-center">
-              <p className='text-black opacity-50'>Otro período</p>
-              <img src="/dropdown.svg" alt="" />
-            </div> */}
           </div>
           <div className='flex justify-center pt-3'>
             <button className='w-[90%] flex h-[37px] bg-[#C1FD35] text-black font-bold items-center justify-center rounded-[10px]' onClick={handleApply}>Aplicar</button>

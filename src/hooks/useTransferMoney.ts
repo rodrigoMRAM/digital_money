@@ -1,6 +1,7 @@
 import { useMutation } from '@tanstack/react-query';
 import { useSelector } from 'react-redux';
 import type { RootState } from '@/lib/store';
+import { useToken } from '@/app/utils/useToken';
 
 type TransferBody = {
   amount: number;
@@ -10,7 +11,7 @@ type TransferBody = {
 export const useTransferMoney = () => {
   const id = useSelector((state: RootState) => state.auth.account?.id);
   const cvu = useSelector((state: RootState) => state.auth.account?.cvu);
-  const token = useSelector((state: RootState) => state.auth.token); // ✅ token agregado
+  const token = useToken(); 
 
   return useMutation({
     mutationFn: async ({ amount, destination }: TransferBody) => {
@@ -26,7 +27,7 @@ export const useTransferMoney = () => {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `${token}`, // ✅ header de autorización agregado
+          'Authorization': `${token}`, 
         },
         body: JSON.stringify(body),
       });

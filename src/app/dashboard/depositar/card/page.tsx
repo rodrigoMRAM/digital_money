@@ -1,7 +1,6 @@
 "use client"
 import React from 'react'
 import Sidebar from '../../../components/inicio/Sidebar'
-import Section from '../../../components/depositar/Section'
 import SelectCard from '../../../components/depositar/SelectCard'
 import { useGoBack } from '@/app/utils/useGoBack'
 

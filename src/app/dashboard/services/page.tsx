@@ -1,7 +1,6 @@
 "use client"
 import React, { useState } from 'react'
 import Sidebar from '../../components/inicio/Sidebar'
-import Data from '../../components/cards/AddCard'
 import Recent from '../../components/services/Recent'
 import Search from '../../components/inicio/Search'
 import { useGoBack } from '../../utils/useGoBack'

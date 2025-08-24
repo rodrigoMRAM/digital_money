@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { useSelector } from 'react-redux'
 import type { RootState } from '@/lib/store'
+import { useToken } from '@/app/utils/useToken'
 
 type Card = {
   id: number
@@ -8,7 +9,6 @@ type Card = {
   expiration_date: string
   first_last_name: string
   number_id: number
-  // Agrega otros campos si la API devuelve más
 }
 
 const fetchCards = async (accountId: number, token: string): Promise<Card[]> => {
@@ -25,7 +25,7 @@ const fetchCards = async (accountId: number, token: string): Promise<Card[]> => 
 }
 
 export function useListCard() {
-  const token = useSelector((state: RootState) => state.auth.token)
+  const token = useToken();
   const accountId = useSelector((state: RootState) => state.auth.account?.id)
 
   return useQuery({

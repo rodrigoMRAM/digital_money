@@ -39,6 +39,6 @@ export function useService({ id, query }: Params) {
 
       return res.json() as Promise<Service | Service[]>
     },
-    enabled: !id || typeof id === 'number', // evita ejecuciones innecesarias
+    enabled: !id || typeof id === 'number', 
   })
 }
