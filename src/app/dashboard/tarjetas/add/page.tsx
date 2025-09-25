@@ -30,11 +30,30 @@ const CardCredit = () => {
     const { number, name, expiry, cvc } = cardData
 
     const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        setCardData({
-            ...cardData,
-            [e.target.name]: e.target.value
-        })
+    let { name, value } = e.target;
+
+    if (name === "name") {
+        value = value.replace(/[^a-zA-Z\s]/g, "");
     }
+
+    if (name === "number") {
+        value = value.replace(/\D/g, "");
+    }
+
+    if (name === "expiry") {
+        value = value.replace(/\D/g, "");
+    }
+
+    if (name === "cvc") {
+        value = value.replace(/\D/g, "");
+    }
+
+    setCardData({
+        ...cardData,
+        [name]: value
+    });
+};
+
     const handleInputFocus = (e: React.FocusEvent<HTMLInputElement>) => {
         setCardData({
             ...cardData,
@@ -82,11 +101,11 @@ const CardCredit = () => {
     };
 
     return (
-        <div className='h-[100%] flex max-sm:h-[900px]'>
+        <div className='h-[100%] flex max-sm:h-[900px] justify-center'>
             <div className='hidden sm:flex '>
                 <Sidebar />
             </div>
-            <div className='w-[90%] my-5 max-sm:w-[90%] flex flex-col items-center pt-10 pb-10 gap-4 mx-10 bg-white rounded-[10px]'>
+            <div className='w-[90%] my-5 max-sm:w-[90%] flex flex-col items-center pt-10 pb-10 gap-4 mx-10 max-sm:mx-0 bg-white rounded-[10px]'>
 
                 <div className='flex flex-col w-full'>
 

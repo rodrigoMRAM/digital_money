@@ -65,7 +65,10 @@ const Navbar = () => {
             <li key={item.label}>
               {item.isLogout ? (
                 <button
-                  onClick={() => logout.mutate()}
+                        onClick={() => {
+                  logout.mutate()
+                  setMenuOpen(false) 
+                }}
                   className={`text-left bg-transparent border-0 p-0 cursor-pointer ${item.className || ''}`}
                 >
                   {item.label}
@@ -73,6 +76,7 @@ const Navbar = () => {
               ) : (
                 <Link
                   href={item.href}
+                  onClick={() => setMenuOpen(false)} 
                   className={`${pathname === item.href ? 'font-bold' : ''} ${item.className || ''}`}
                 >
                   {item.label}
