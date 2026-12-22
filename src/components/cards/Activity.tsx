@@ -2,7 +2,7 @@
 import { useDeleteCard } from '@/hooks/useDeleteCard';
 import { useListCard } from '@/hooks/useListCard'
 import React, { useEffect, useState, useCallback } from 'react'
-import { Props, ConfirmModalProps } from '@/app/interfaces/interfaces';
+import type { CardListProps, ConfirmModalProps } from '@/types/components';
 
 
 const ConfirmModal: React.FC<ConfirmModalProps> = ({
@@ -38,7 +38,7 @@ const ConfirmModal: React.FC<ConfirmModalProps> = ({
   )
 }
 
-const Activity: React.FC<Props> = ({ cantidadTarjetas }) => {
+const Activity: React.FC<CardListProps> = ({ cantidadTarjetas }) => {
   const { data, isLoading, error } = useListCard();
   const deleteCard = useDeleteCard()
   const [deletingId, setDeletingId] = useState<number | null>(null)

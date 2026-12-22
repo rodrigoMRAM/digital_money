@@ -1,10 +1,10 @@
 import Link from 'next/link';
 import React from 'react'
 import { useTransactionDetail } from '@/hooks/useTransactionDetail'
-import { ContenidoProps } from '@/app/interfaces/interfaces';
+import type { TransactionDetailProps } from '@/types/components';
 
 
-const Contenido = ({toggleOpen, open, transactionId}: ContenidoProps) => {
+const Contenido = ({toggleOpen, open, transactionId}: TransactionDetailProps) => {
   const { data, isLoading, error } = useTransactionDetail(transactionId)
 
   if (isLoading) return <p>Cargando...</p>

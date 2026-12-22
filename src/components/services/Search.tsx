@@ -1,9 +1,9 @@
 'use client'
 import React from 'react'
-import { SearchProps } from '@/app/interfaces/interfaces'
+import type { SearchInputProps } from '@/types/components'
 
 
-const SearchServices: React.FC<SearchProps> = ({ searchText, setSearchText }) => {
+const SearchServices: React.FC<SearchInputProps> = ({ searchText, setSearchText }) => {
   return (
     <div className='h-[64px] rounded-[10px] bg-white flex text-black gap-2 shadow-md shadow-black/10 w-[90%] max-sm:w-full'>
       <img src='/search.svg' alt='icono de búsqueda' className='w-[16px] ml-2' />

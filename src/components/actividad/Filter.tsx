@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { FilterProps } from '@/app/interfaces/interfaces'
+import type { TransactionFilterProps } from '@/types/components'
 const filtros = [
   'Hoy',
   'Ayer',
@@ -11,7 +11,7 @@ const filtros = [
 
 
 
-const Filter: React.FC<FilterProps> = ({ selectedFilter, setSelectedFilter }) => {
+const Filter: React.FC<TransactionFilterProps> = ({ selectedFilter, setSelectedFilter }) => {
   const [open, setOpen] = useState(false)
   const [pendingFilter, setPendingFilter] = useState(selectedFilter)
 

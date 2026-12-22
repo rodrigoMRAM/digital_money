@@ -4,13 +4,12 @@ import Step1 from './steps/Step1'
 import Step2 from './steps/Step2'
 import Step3 from './steps/Step3'
 import { useService } from '@/hooks/useServices'
-import { searchProp, TransactionResponse } from '@/app/interfaces/interfaces'
+import type { ServicePaymentListProps, TransactionResponse } from '@/types/services'
 
 
 
-const Recent = ({ searchText, pasos, pasosFunction }: searchProp) => {
+const Recent = ({ searchText, pasos, pasosFunction }: ServicePaymentListProps) => {
   const [selectedId, setSelectedId] = useState<number | null>(null)
-  const [newData, setNewData] = useState<any>(null)
   const { data, isLoading, error } = useService(selectedId ? { id: selectedId } : {})
   const [cardNumber, setCardNumber] = useState(0)
   const [transaction, setTransaction] = useState<TransactionResponse | null>(null);
@@ -85,7 +84,7 @@ const Recent = ({ searchText, pasos, pasosFunction }: searchProp) => {
       )}
 
      {pasos === 1 && selectedId && data && !Array.isArray(data) && (
-  <Step1 increaseStep={pasosFunction} service={data} setNewData={setNewData}  />
+  <Step1 increaseStep={pasosFunction} service={data} />
 )}
 
 

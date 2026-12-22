@@ -1,11 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-
-type Service = {
-  id: number
-  name: string
-  date: string
-  invoice_value?: number
-}
+import type { Service } from '@/types/services'
 
 type Params = {
   id?: number

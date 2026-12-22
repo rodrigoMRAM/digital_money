@@ -2,7 +2,7 @@
 import { useTransactionList } from '@/hooks/useTransactionList';
 import React from 'react'
 import type { Transaction } from '@/hooks/useTransactionList'
-import { componentProp } from '@/app/interfaces/interfaces';
+import type { ActivityProps } from '@/types/components';
 
 const filtros = [
   'Hoy',
@@ -61,7 +61,7 @@ const Activity = ({
   setCurrentPage,
   onTransactionClick,
   searchText
-}: componentProp)=> {
+}: ActivityProps)=> {
 
 
 

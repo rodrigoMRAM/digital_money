@@ -1,8 +1,8 @@
 // app/login/layout.tsx
 "use client"
 import React from 'react'
-import Navbar from '../components/Navbar'
-import Footer from '../components/Footer'
+import Navbar from '@/components/Navbar'
+import Footer from '@/components/Footer'
 
 export default function LoginLayout({ children }: { children: React.ReactNode }) {
   return (

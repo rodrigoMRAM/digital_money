@@ -1,9 +1,9 @@
 "use client"
 
 import React, { useState } from 'react'
-import Sidebar from '../../components/inicio/Sidebar'
-import Data from '../../components/cards/AddCard'
-import Activity from '../../components/cards/Activity'
+import Sidebar from '@/components/inicio/Sidebar'
+import Data from '@/components/cards/AddCard'
+import Activity from '@/components/cards/Activity'
 import { useGoBack } from '../../utils/useGoBack'
 
 export default function page() {

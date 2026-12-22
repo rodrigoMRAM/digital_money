@@ -1,7 +1,7 @@
 "use client"
 import React from 'react'
-import Sidebar from '../../components/inicio/Sidebar'
-import Section from '../../components/depositar/Section'
+import Sidebar from '@/components/inicio/Sidebar'
+import Section from '@/components/depositar/Section'
 import { useGoBack } from '../../utils/useGoBack'
 
 export default function page() {

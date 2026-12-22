@@ -1,20 +1,14 @@
 "use client"
 import Link from 'next/link'
 import React from 'react'
-type TransactionResponse = {
-  id: number;
-  account_id: number;
-  type: string;
-  amount: number;
-  dated: string;
-};
+import type { Service, TransactionResponse } from '@/types/services'
 
 
 
 type Step3Props = {
   service: TransactionResponse | null;
   cardNumber: number;
-  datos: any; // Puedes ajustar el tipo según lo que necesites
+  datos: Service;
 };
 const Step3 = ({service, cardNumber, datos}:Step3Props) => {
     const fechaOriginal = "2025-07-30T00:12:12.818Z";

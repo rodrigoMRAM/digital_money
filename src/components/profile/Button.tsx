@@ -1,9 +1,9 @@
 import Link from 'next/link';
 import React from 'react'
-import { ButtonProp } from '@/app/interfaces/interfaces';
+import type { TextButtonProps } from '@/types/components';
 
 
-const Button = ({text}:ButtonProp) => {
+const Button = ({text}:TextButtonProps) => {
   return (
     <div className='w-[90%] h-[106px] rounded-[10px] bg-[#C1FD35] flex items-center justify-center px-7'>
       <Link href={'/dashboard/tarjetas'} className='w-full' id='medios-pago-link'>

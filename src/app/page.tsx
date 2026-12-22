@@ -1,6 +1,6 @@
-import Navbar from "./components/Navbar";
-import Footer from "./components/Footer";
-import ClientRedirectHandler from "./components/ClientRedirectHandler";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import ClientRedirectHandler from "@/components/ClientRedirectHandler";
 
 export default function Home() {
   return (

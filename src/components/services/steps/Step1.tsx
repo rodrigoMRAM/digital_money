@@ -1,10 +1,10 @@
 'use client'
 import React, { useState } from 'react'
 import Error from './Error' // asegurate de que la ruta coincida
-import { Step1Props } from '@/app/interfaces/interfaces'
+import type { Step1Props } from '@/types/services'
 
 
-const Step1 = ({ increaseStep, service ,setNewData}: Step1Props) => {
+const Step1 = ({ increaseStep, service }: Step1Props) => {
   const [inputValue, setInputValue] = useState('')
   const [showError, setShowError] = useState(false)
 

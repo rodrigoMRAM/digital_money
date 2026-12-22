@@ -1,7 +1,7 @@
 "use client"
 import React from 'react'
-import Sidebar from '../../../components/inicio/Sidebar'
-import SelectCard from '../../../components/depositar/SelectCard'
+import Sidebar from '@/components/inicio/Sidebar'
+import SelectCard from '@/components/depositar/SelectCard'
 import { useGoBack } from '@/app/utils/useGoBack'
 
 export default function page() {

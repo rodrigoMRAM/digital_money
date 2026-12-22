@@ -2,24 +2,12 @@ import { useListCard } from '@/hooks/useListCard';
 import { useTransferMoney } from '@/hooks/useTransferMoney';
 import Link from 'next/link'
 import React, { useState } from 'react'
-
-type TransactionResponse = {
-  id: number;
-  account_id: number;
-  type: string;
-  amount: number;
-  dated: string; 
-};
+import type { Service, TransactionResponse } from '@/types/services'
 
 type MyComponentProps = {
   increaseStep: () => void;
 
-  service: {
-    id: number;
-    name: string;
-    date: string;
-    invoice_value?: number;
-  };
+  service: Service;
   cardNumber: (number: number) => void;
   guardarTransaccion: (resultado: TransactionResponse) => void;
 };

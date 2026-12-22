@@ -1,6 +1,6 @@
 "use client"
 import React from 'react'
-import Sidebar from '../../../components/inicio/Sidebar'
+import Sidebar from '@/components/inicio/Sidebar'
 import { useGoBack } from '@/app/utils/useGoBack'
 
 

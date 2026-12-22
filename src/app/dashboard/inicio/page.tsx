@@ -1,10 +1,10 @@
 "use client"
 import React, { useState } from 'react'
-import Sidebar from '../../components/inicio/Sidebar'
-import AvailableMoney from '../../components/inicio/AvailableMoney'
-import Button from '../../components/inicio/Button'
-import Activity from '../../components/inicio/Activity'
-import Search from '../../components/inicio/Search'
+import Sidebar from '@/components/inicio/Sidebar'
+import AvailableMoney from '@/components/inicio/AvailableMoney'
+import Button from '@/components/inicio/Button'
+import Activity from '@/components/inicio/Activity'
+import Search from '@/components/inicio/Search'
 
 export default function page() {
       const [searchText, setSearchText] = useState('')

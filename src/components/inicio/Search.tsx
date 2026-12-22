@@ -1,10 +1,10 @@
 'use client'
 import React from 'react'
 import { useRouter } from 'next/navigation'
-import { SearchProps } from '@/app/interfaces/interfaces'
+import type { SearchInputProps } from '@/types/components'
 
 
-const Search: React.FC<SearchProps> = ({ searchText, setSearchText }) => {
+const Search: React.FC<SearchInputProps> = ({ searchText, setSearchText }) => {
   const router = useRouter()
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
